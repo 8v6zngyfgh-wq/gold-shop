@@ -2389,51 +2389,25 @@ input::placeholder, textarea::placeholder{
 }
 
 
-/* GOLD SHOP — restrained editorial hover, replacing decorative particles */
-.catalog .product-media .particle-layer{
- display:none!important;
+/* GOLD SHOP — clean, fast crossfade between product photos */
+.catalog .product-media .particle-layer{display:none!important}
+.catalog .product-media:after{display:none!important;content:none!important}
+.catalog .product-media .front-image,
+.catalog .product-media .back-image{
+ transition:opacity .16s ease-out!important;
+ transform:none!important;
+ filter:none!important;
 }
+.catalog .product-media .front-image{opacity:1!important}
+.catalog .product-media .back-image{opacity:0!important}
 @media (hover:hover) and (pointer:fine) and (min-width:901px){
- .catalog .product-media{
-  position:relative;
- }
- .catalog .product-media:after{
-  content:""!important;
-  display:block!important;
-  position:absolute;
-  inset:0;
-  z-index:5;
-  pointer-events:none;
-  opacity:0;
-  background:linear-gradient(112deg,
-   transparent 0%,
-   rgba(255,255,255,0) 36%,
-   rgba(255,255,255,.48) 49%,
-   rgba(255,255,255,.08) 55%,
-   transparent 68%);
-  background-size:240% 100%;
-  background-position:120% 0;
-  transition:opacity .25s ease,background-position .85s cubic-bezier(.2,.7,.2,1);
- }
- .catalog .product-card:hover .product-media:after{
-  opacity:.72;
-  background-position:-20% 0;
- }
- .catalog .product-card:hover .product-media .front-image,
- .catalog .product-card:hover .product-media .back-image{
-  transform:scale(1.012)!important;
- }
- .catalog .product-media .front-image,
- .catalog .product-media .back-image{
-  transition:opacity .38s ease,transform .75s cubic-bezier(.2,.7,.2,1)!important;
- }
+ .catalog .product-card:hover .product-media .front-image{opacity:0!important}
+ .catalog .product-card:hover .product-media .back-image{opacity:1!important}
 }
 @media(prefers-reduced-motion:reduce){
- .catalog .product-media:after{transition:none!important}
  .catalog .product-media .front-image,
  .catalog .product-media .back-image{transition:none!important}
 }
-
 </style>
 <style>
 /* GOLD SHOP — premium black editorial sections */
