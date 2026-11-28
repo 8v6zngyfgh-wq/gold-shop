@@ -3948,21 +3948,64 @@ select:invalid,
 }
 </style>
 
+
+<style id="gold-shop-hero-photo-text-and-text-only-controls">
+/* Silhouettes sit higher; campaign copy starts immediately beneath their feet */
+.hero{
+ height:540px!important;min-height:540px!important;max-height:540px!important;
+ aspect-ratio:auto!important;display:block!important;position:relative!important;
+ overflow:hidden!important;background:#fff!important;
+}
+.hero .hero-bg{position:absolute!important;inset:0!important;overflow:hidden!important;background:#fff!important}
+.hero .hero-bg img.hero-campaign-image{
+ position:absolute!important;top:0!important;left:0!important;right:0!important;
+ width:100%!important;height:58%!important;max-width:none!important;
+ object-fit:contain!important;object-position:center top!important;
+}
+.hero .hero-content{
+ position:relative!important;z-index:3!important;
+ width:94%!important;max-width:900px!important;margin:0 auto!important;
+ padding:270px 0 24px!important;text-align:center!important;
+}
+.hero .hero-content .eyebrow{justify-content:center!important;margin:0 auto!important}
+.hero h1{margin:12px auto 10px!important;font-size:clamp(44px,6.8vw,82px)!important;line-height:.9!important}
+.hero .hero-content p{margin:0 auto!important;max-width:440px!important;font-size:12px!important;line-height:1.6!important}
+.hero .btn.light{margin-top:14px!important;min-height:46px!important}
+@media(max-width:700px){
+ .hero{height:570px!important;min-height:570px!important;max-height:570px!important}
+ .hero .hero-bg img.hero-campaign-image{
+  height:52%!important;width:100%!important;object-fit:contain!important;
+  object-position:center top!important;
+ }
+ .hero .hero-content{width:94%!important;padding:250px 0 18px!important}
+ .hero .hero-content .eyebrow{font-size:8px!important;letter-spacing:.16em!important}
+ .hero h1{font-size:clamp(40px,10.8vw,56px)!important;line-height:.92!important;margin:12px auto 9px!important}
+ .hero .hero-content p{max-width:330px!important;font-size:10px!important;line-height:1.55!important}
+ .hero .btn.light{margin-top:12px!important;min-height:44px!important}
+}
+/* Text-first navigation and actions: no pictogram or emoji decoration */
+.favorite-glyph{font-size:9px!important;letter-spacing:.08em!important;font-weight:600!important}
+.favorite{width:auto!important;min-width:94px!important;padding:8px 10px!important}
+.tg-tab-icon,.tg-bag-icon{display:none!important}
+.menu-toggle{font-size:9px!important;letter-spacing:.12em!important;text-transform:uppercase!important}
+.gallery-arrow{font-size:10px!important;letter-spacing:.08em!important;padding:10px 12px!important;width:auto!important}
+</style>
+
 </head>
 
 <body>
 <div class="announcement" aria-label="GOLD SHOP — доставка по России, новая коллекция">
  <div class="announcement-track">
-  <span>GOLD SHOP <i>✳</i> НОВАЯ КОЛЛЕКЦИЯ <i>✳</i> ДОСТАВКА ПО РОССИИ <i>✳</i> СТОИМОСТЬ ДОСТАВКИ ПОДТВЕРДИТ МЕНЕДЖЕР ДО ОПЛАТЫ <i>✳</i></span>
-  <span aria-hidden="true">GOLD SHOP <i>✳</i> НОВАЯ КОЛЛЕКЦИЯ <i>✳</i> ДОСТАВКА ПО РОССИИ <i>✳</i> СТОИМОСТЬ ДОСТАВКИ ПОДТВЕРДИТ МЕНЕДЖЕР ДО ОПЛАТЫ <i>✳</i></span>
+  <span>GOLD SHOP <i aria-hidden="true">·</i> НОВАЯ КОЛЛЕКЦИЯ <i aria-hidden="true">·</i> ДОСТАВКА ПО РОССИИ <i aria-hidden="true">·</i> СТОИМОСТЬ ДОСТАВКИ ПОДТВЕРДИТ МЕНЕДЖЕР ДО ОПЛАТЫ <i aria-hidden="true">·</i></span>
+  <span aria-hidden="true">GOLD SHOP <i aria-hidden="true">·</i> НОВАЯ КОЛЛЕКЦИЯ <i aria-hidden="true">·</i> ДОСТАВКА ПО РОССИИ <i aria-hidden="true">·</i> СТОИМОСТЬ ДОСТАВКИ ПОДТВЕРДИТ МЕНЕДЖЕР ДО ОПЛАТЫ <i aria-hidden="true">·</i></span>
  </div>
 </div>
-<div class="access-help" role="note"><span aria-hidden="true">ⓘ</span> Если сайт не открывается или долго загружается, попробуй включить VPN и обновить страницу.</div>
+<div class="access-help" role="note"> Если сайт не открывается или долго загружается, попробуй включить VPN и обновить страницу.</div>
 
 <header>
 <nav class="nav" aria-label="Главная навигация">
  <div class="nav-left">
-  <button class="menu-toggle" id="menuToggle" aria-label="Перейти к каталогу">☰</button>
+  <button class="menu-toggle" id="menuToggle" aria-label="Перейти к каталогу">Каталог</button>
   <a href="#catalog">Каталог</a><a href="#story">О магазине</a>
  </div>
  <a class="logo" href="#">GOLD SHOP</a>
@@ -3976,7 +4019,7 @@ select:invalid,
 
 <div class="tg-app-header" id="tgAppHeader" aria-label="GOLD SHOP">
  <div class="tg-app-brand"><span class="tg-app-monogram">G</span><span><b>GOLD SHOP</b><small>ОДЕЖДА · НОВАЯ КОЛЛЕКЦИЯ</small></span></div>
- <button class="tg-app-header-cart" id="tgHeaderCart" type="button" aria-label="Открыть корзину"><span class="tg-bag-icon">▱</span><span>Корзина</span><b id="tgHeaderCartCount">0</b></button>
+ <button class="tg-app-header-cart" id="tgHeaderCart" type="button" aria-label="Открыть корзину"><span>Корзина</span><b id="tgHeaderCartCount">0</b></button>
 </div>
 
 <main>
@@ -4200,8 +4243,8 @@ select:invalid,
  <div class="product-modal">
   <div class="modal-gallery">
    <img id="modalImage" src="" alt="Фото товара">
-   <button class="gallery-arrow prev" id="galleryPrev" aria-label="Предыдущее фото">‹</button>
-   <button class="gallery-arrow next" id="galleryNext" aria-label="Следующее фото">›</button>
+   <button class="gallery-arrow prev" id="galleryPrev" aria-label="Предыдущее фото">Назад</button>
+   <button class="gallery-arrow next" id="galleryNext" aria-label="Следующее фото">Далее</button>
    <div class="gallery-dots" id="galleryDots"></div>
     <div class="gallery-counter" id="galleryCounter" aria-live="polite">01 / 01</div>
   </div>
@@ -4296,10 +4339,10 @@ select:invalid,
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <nav class="tg-bottom-nav" aria-label="Навигация приложения">
- <button class="tg-tab active" type="button" data-tg-tab="catalog"><span class="tg-tab-icon" aria-hidden="true">⌕</span><span>Каталог</span></button>
- <button class="tg-tab" type="button" data-tg-tab="favorites"><span class="tg-tab-icon" aria-hidden="true">♡</span><span>Избранное</span><i id="tgFavDot" hidden></i></button>
- <button class="tg-tab" type="button" data-tg-tab="cart"><span class="tg-tab-icon" aria-hidden="true">▱</span><span>Корзина</span><i id="tgCartDot" hidden></i></button>
- <button class="tg-tab" type="button" data-tg-tab="orders"><span class="tg-tab-icon" aria-hidden="true">⌁</span><span>Мои заказы</span></button>
+ <button class="tg-tab active" type="button" data-tg-tab="catalog"><span>Каталог</span></button>
+ <button class="tg-tab" type="button" data-tg-tab="favorites"><span>Избранное</span><i id="tgFavDot" hidden></i></button>
+ <button class="tg-tab" type="button" data-tg-tab="cart"><span>Корзина</span><i id="tgCartDot" hidden></i></button>
+ <button class="tg-tab" type="button" data-tg-tab="orders"><span>Мои заказы</span></button>
 </nav>
 <script>
 'use strict';
@@ -4613,7 +4656,7 @@ function renderProducts(){
     ${p.images[1]&&p.images[1]!==p.images[0]?`<img class="back-image" src="${escapeAttr(p.images[1])}" alt="${escapeAttr(p.name)} — фото 2" loading="lazy">`:''}
     ${p.tag&&p.tag!=='GOLD SHOP'?'<span class="product-tag">'+escapeHtml(p.tag)+'</span>':''}
     ${p.oldPrice>p.price?'<span class="product-sale-badge">СКИДКА · −'+discountPercent(p)+'%</span>':''}
-    <button class="favorite ${favorites.has(p.id)?'active':''}" data-favorite="${escapeAttr(p.id)}" aria-label="${favorites.has(p.id)?'Убрать из избранного':'Добавить в избранное'}"><span class="favorite-glyph" aria-hidden="true">${favorites.has(p.id)?'♥':'♡'}</span></button>
+    <button class="favorite ${favorites.has(p.id)?'active':''}" data-favorite="${escapeAttr(p.id)}" aria-label="${favorites.has(p.id)?'Убрать из избранного':'Добавить в избранное'}"><span class="favorite-glyph">В избранное</span></button>
     <button class="quick-add" data-quick="${escapeAttr(p.id)}">Выбрать размер</button>
    </div>
    <div class="product-info">
@@ -4678,7 +4721,7 @@ $('productGrid').addEventListener('click',e=>{
   if(adding)favorites.add(id);else favorites.delete(id);
   fav.classList.toggle('active',adding);
   fav.classList.remove('favorite-burst');
-  fav.querySelector('.favorite-glyph').textContent=adding?'♥':'♡';
+  fav.querySelector('.favorite-glyph').textContent=adding?'Убрать':'В избранное';
   fav.setAttribute('aria-label',adding?'Убрать из избранного':'Добавить в избранное');
   void fav.offsetWidth;
   fav.classList.add('favorite-burst');
