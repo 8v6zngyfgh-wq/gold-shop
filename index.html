@@ -3738,303 +3738,192 @@ select:invalid,
 </style>
 
 
-<style id="gold-shop-hero-silhouette-campaign">
-/* GOLD SHOP — white editorial hero using the user's selected Supabase image */
-.hero{
-  position:relative!important;
-  min-height:clamp(650px,66vw,820px)!important;
+
+<style id="gold-shop-hero-clean-rebuild-2026">
+/* One clean hero system: the original image is rendered once, at natural proportions */
+main > .hero{
   display:flex!important;
-  align-items:flex-start!important;
-  justify-content:center!important;
-  overflow:hidden!important;
-  background:#fff!important;
-  border-bottom:1px solid #e8e8e6!important;
-}
-.hero-bg{
-  position:absolute!important;inset:0!important;
-  background-color:#fff!important;
-  background-image:
-    linear-gradient(180deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.91) 18%,rgba(255,255,255,.08) 44%,rgba(255,255,255,.04) 66%,rgba(255,255,255,.94) 100%),
-    url("https://dbbvnflckimugbaxkfac.supabase.co/storage/v1/object/public/product-images/hero/IMG_9441.jpeg")!important;
-  background-repeat:no-repeat!important;
-  background-position:center center!important;
-  background-size:100% auto!important;
-}
-.hero-bg:before{display:none!important;content:none!important}
-.hero:after{
-  content:""!important;display:block!important;position:absolute!important;
-  inset:0!important;z-index:1!important;pointer-events:none!important;
-  background:linear-gradient(180deg,rgba(255,255,255,.18),transparent 42%,rgba(255,255,255,.16))!important;
-}
-.hero .particle-layer{display:none!important}
-.hero-content{
-  z-index:2!important;position:relative!important;
-  width:100%!important;max-width:1100px!important;
-  margin:0 auto!important;padding:clamp(54px,7vw,100px) 7vw 0!important;
-  text-align:center!important;color:#111!important;
-}
-.hero .eyebrow{
-  display:inline-block!important;color:#252525!important;
-  font-size:10px!important;letter-spacing:.28em!important;
-  border:0!important;background:rgba(255,255,255,.72)!important;
-  padding:9px 14px!important;
-}
-.hero h1{
-  color:#090909!important;font-family:var(--serif,Georgia,serif)!important;
-  font-size:clamp(58px,9vw,124px)!important;line-height:.9!important;
-  letter-spacing:-.065em!important;font-weight:400!important;
-  margin:22px 0 15px!important;text-shadow:0 1px 18px rgba(255,255,255,.5)!important;
-}
-.hero-content p{
-  color:#333!important;margin:0 auto!important;max-width:420px!important;
-  font-size:12px!important;line-height:1.8!important;
-}
-.hero .btn.light{
-  background:#090909!important;color:#fff!important;border:1px solid #090909!important;
-  margin-top:24px!important;box-shadow:0 8px 24px rgba(0,0,0,.13)!important;
-}
-@media(max-width:700px){
- .hero{min-height: min(760px,88svh)!important;min-height:680px!important}
- .hero-bg{
-   background-size:auto 48%!important;
-   background-position:center 53%!important;
-   background-image:
-    linear-gradient(180deg,#fff 0%,rgba(255,255,255,.98) 20%,rgba(255,255,255,.08) 43%,rgba(255,255,255,.04) 66%,#fff 100%),
-    url("https://dbbvnflckimugbaxkfac.supabase.co/storage/v1/object/public/product-images/hero/IMG_9441.jpeg")!important;
- }
- .hero-content{padding:55px 6vw 0!important}
- .hero .eyebrow{font-size:8px!important;letter-spacing:.2em!important}
- .hero h1{font-size:clamp(48px,13vw,76px)!important;line-height:.94!important;margin:19px 0 13px!important}
- .hero-content p{font-size:11px!important;max-width:300px!important}
- .hero .btn.light{margin-top:19px!important;min-height:48px!important}
-}
-@media(prefers-reduced-motion:reduce){.hero *{animation:none!important;transition:none!important}}
-</style>
-
-
-<style id="gold-shop-hero-image-specificity-fix">
-/* Higher-specificity override: previous .hero .hero-bg rules were winning */
-.hero .hero-bg{
- position:absolute!important;inset:0!important;
- background-color:#fff!important;
- background-image:
-  linear-gradient(180deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.91) 18%,rgba(255,255,255,.08) 44%,rgba(255,255,255,.04) 66%,rgba(255,255,255,.94) 100%),
-  url("https://dbbvnflckimugbaxkfac.supabase.co/storage/v1/object/public/product-images/hero/IMG_9441.jpeg")!important;
- background-repeat:no-repeat!important;
- background-position:center center!important;
- background-size:100% auto!important;
-}
-.hero .hero-bg:before,.hero .hero-bg:after{display:none!important;content:none!important}
-@media(max-width:700px){
- .hero .hero-bg{
-  background-image:
-   linear-gradient(180deg,#fff 0%,rgba(255,255,255,.98) 20%,rgba(255,255,255,.08) 43%,rgba(255,255,255,.04) 66%,#fff 100%),
-   url("https://dbbvnflckimugbaxkfac.supabase.co/storage/v1/object/public/product-images/hero/IMG_9441.jpeg")!important;
-  background-size:auto 48%!important;
-  background-position:center 53%!important;
- }
-}
-</style>
-
-
-<style id="gold-shop-hero-proportional-layout">
-/* Hero image is a wide campaign banner, not a tall full-screen block */
-.hero{
- position:relative!important;display:block!important;isolation:isolate!important;
- width:100%!important;height:auto!important;min-height:0!important;
- aspect-ratio:16/8.2!important;max-height:620px!important;
- overflow:hidden!important;background:#fff!important;
-}
-.hero .hero-bg{position:absolute!important;inset:0!important;z-index:0!important;overflow:hidden!important;background:#fff!important}
-.hero .hero-bg img.hero-campaign-image{
- display:block!important;position:absolute!important;inset:0!important;
- width:100%!important;height:100%!important;max-width:none!important;
- object-fit:cover!important;object-position:center 48%!important;
- opacity:1!important;visibility:visible!important;
-}
-.hero:after{
- content:""!important;display:block!important;position:absolute!important;
- inset:0!important;z-index:1!important;pointer-events:none!important;
- background:linear-gradient(180deg,rgba(255,255,255,.82) 0%,rgba(255,255,255,.18) 30%,rgba(255,255,255,.08) 62%,rgba(255,255,255,.82) 100%)!important;
-}
-.hero .hero-content{
- position:relative!important;z-index:2!important;
- width:100%!important;max-width:1100px!important;
- margin:0 auto!important;padding:clamp(34px,5vw,68px) 7vw 34px!important;
- text-align:center!important;color:#111!important;
-}
-.hero .hero-content .eyebrow{color:#222!important;background:rgba(255,255,255,.76)!important}
-.hero .hero-content h1{color:#090909!important;text-shadow:0 1px 18px rgba(255,255,255,.65)!important;font-size:clamp(48px,7vw,92px)!important;line-height:.92!important;margin:16px 0 12px!important}
-.hero .hero-content p{color:#292929!important;text-shadow:0 1px 12px rgba(255,255,255,.8)!important}
-.hero .hero-content .btn.light{background:#090909!important;color:#fff!important;border-color:#090909!important}
-.hero .particle-layer{display:none!important}
-@media(max-width:700px){
- .hero{aspect-ratio:4/5!important;max-height:620px!important}
- .hero .hero-bg img.hero-campaign-image{object-position:center center!important}
- .hero:after{background:linear-gradient(180deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.26) 28%,rgba(255,255,255,.08) 58%,rgba(255,255,255,.9) 100%)!important}
- .hero .hero-content{padding:30px 6vw 25px!important}
- .hero .hero-content h1{font-size:clamp(42px,11vw,66px)!important;margin:13px 0 10px!important}
- .hero .hero-content p{font-size:10px!important;max-width:280px!important}
- .hero .hero-content .btn.light{margin-top:16px!important;min-height:44px!important}
-}
-@media(prefers-reduced-motion:reduce){.hero *{animation:none!important;transition:none!important}}
-</style>
-
-
-<style id="gold-shop-hero-final-position">
-/* Corrected composition: move the campaign photo up and the text block down */
-.hero{
-  height:auto!important;
-  min-height:0!important;
-  aspect-ratio:16/6.1!important;
-  max-height:540px!important;
-  display:block!important;
-  overflow:hidden!important;
-  background:#fff!important;
-}
-.hero .hero-bg{
-  background-position:center 42%!important;
-  background-size:100% auto!important;
-}
-.hero .hero-content{
-  position:relative!important;
-  width:min(820px,86%)!important;
-  max-width:820px!important;
-  margin:0 auto!important;
-  padding:clamp(72px,8vw,112px) 0 0!important;
-  text-align:center!important;
-}
-.hero .hero-content .eyebrow{justify-content:center!important;margin:0 auto!important}
-.hero h1{
-  max-width:900px!important;
-  margin:18px auto 13px!important;
-  font-size:clamp(48px,7vw,92px)!important;
-  line-height:.9!important;
-}
-.hero .hero-content p{margin:0 auto!important;max-width:440px!important;font-size:12px!important;line-height:1.75!important}
-.hero .btn.light{margin-top:18px!important;min-height:48px!important}
-@media(max-width:700px){
-  .hero{
-    aspect-ratio:auto!important;
-    height:480px!important;
-    min-height:480px!important;
-    max-height:480px!important;
-  }
-  .hero .hero-bg{
-    background-size:auto 56%!important;
-    background-position:center 30%!important;
-  }
-  .hero .hero-content{
-    width:92%!important;
-    max-width:560px!important;
-    padding:138px 0 0!important;
-    text-align:center!important;
-  }
-  .hero .hero-content .eyebrow{font-size:8px!important;letter-spacing:.18em!important}
-  .hero h1{
-    max-width:100%!important;
-    margin:17px auto 12px!important;
-    font-size:clamp(43px,11.8vw,60px)!important;
-    line-height:.92!important;
-    letter-spacing:-.055em!important;
-  }
-  .hero .hero-content p{
-    max-width:330px!important;
-    padding:0 8px!important;
-    font-size:11px!important;
-    line-height:1.65!important;
-  }
-  .hero .btn.light{margin-top:16px!important;min-height:46px!important;padding:0 18px!important}
-}
-</style>
-
-
-<style id="gold-shop-hero-photo-text-and-text-only-controls">
-/* Silhouettes sit higher; campaign copy starts immediately beneath their feet */
-.hero{
- height:540px!important;min-height:540px!important;max-height:540px!important;
- aspect-ratio:auto!important;display:block!important;position:relative!important;
- overflow:hidden!important;background:#fff!important;
-}
-.hero .hero-bg{position:absolute!important;inset:0!important;overflow:hidden!important;background:#fff!important}
-.hero .hero-bg img.hero-campaign-image{
- position:absolute!important;top:0!important;left:0!important;right:0!important;
- width:100%!important;height:58%!important;max-width:none!important;
- object-fit:contain!important;object-position:center top!important;
-}
-.hero .hero-content{
- position:relative!important;z-index:3!important;
- width:94%!important;max-width:900px!important;margin:0 auto!important;
- padding:270px 0 24px!important;text-align:center!important;
-}
-.hero .hero-content .eyebrow{justify-content:center!important;margin:0 auto!important}
-.hero h1{margin:12px auto 10px!important;font-size:clamp(44px,6.8vw,82px)!important;line-height:.9!important}
-.hero .hero-content p{margin:0 auto!important;max-width:440px!important;font-size:12px!important;line-height:1.6!important}
-.hero .btn.light{margin-top:14px!important;min-height:46px!important}
-@media(max-width:700px){
- .hero{height:570px!important;min-height:570px!important;max-height:570px!important}
- .hero .hero-bg img.hero-campaign-image{
-  height:52%!important;width:100%!important;object-fit:contain!important;
-  object-position:center top!important;
- }
- .hero .hero-content{width:94%!important;padding:250px 0 18px!important}
- .hero .hero-content .eyebrow{font-size:8px!important;letter-spacing:.16em!important}
- .hero h1{font-size:clamp(40px,10.8vw,56px)!important;line-height:.92!important;margin:12px auto 9px!important}
- .hero .hero-content p{max-width:330px!important;font-size:10px!important;line-height:1.55!important}
- .hero .btn.light{margin-top:12px!important;min-height:44px!important}
-}
-/* Text-first navigation and actions: no pictogram or emoji decoration */
-.favorite-glyph{font-size:9px!important;letter-spacing:.08em!important;font-weight:600!important}
-.favorite{width:auto!important;min-width:94px!important;padding:8px 10px!important}
-.tg-tab-icon,.tg-bag-icon{display:none!important}
-.menu-toggle{font-size:9px!important;letter-spacing:.12em!important;text-transform:uppercase!important}
-.gallery-arrow{font-size:10px!important;letter-spacing:.08em!important;padding:10px 12px!important;width:auto!important}
-</style>
-
-
-<style id="gold-shop-hero-center-seam-and-baseline-fix">
-/* Remove the visible center seam in the campaign artwork and tighten the copy gap */
-main .hero{
+  flex-direction:column!important;
+  align-items:stretch!important;
+  justify-content:flex-start!important;
   position:relative!important;
   isolation:isolate!important;
-}
-main .hero:before{
-  content:""!important;
-  display:block!important;
-  position:absolute!important;
-  z-index:2!important;
-  pointer-events:none!important;
-  top:0!important;bottom:0!important;
-  left:calc(50% - 1px)!important;
-  width:2px!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  aspect-ratio:auto!important;
+  overflow:hidden!important;
+  padding:0!important;
+  margin:0!important;
   background:#fff!important;
-  opacity:1!important;
-  transform:none!important;
-  -webkit-text-stroke:0!important;
-  font-size:0!important;
-  color:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
 }
-main .hero .hero-bg:before,
-main .hero .hero-bg:after{
+main > .hero:before,
+main > .hero:after{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+}
+main > .hero > .hero-bg{
+  display:block!important;
+  position:relative!important;
+  inset:auto!important;
+  z-index:0!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  overflow:hidden!important;
+  margin:0!important;
+  padding:0!important;
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+main > .hero > .hero-bg:before{
   content:none!important;
   display:none!important;
 }
-main .hero .hero-bg img.hero-campaign-image{
-  object-position:center top!important;
+main > .hero > .hero-bg:after{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  z-index:1!important;
+  left:0!important;right:0!important;bottom:0!important;
+  height:25%!important;
+  pointer-events:none!important;
+  background:linear-gradient(to bottom,rgba(255,255,255,0),rgba(255,255,255,.55) 58%,#fff 100%)!important;
 }
-main .hero .hero-content{
+main > .hero > .hero-bg img.hero-campaign-image{
+  display:block!important;
   position:relative!important;
-  z-index:3!important;
+  inset:auto!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  max-width:100%!important;
+  margin:0!important;
+  padding:0!important;
+  object-fit:contain!important;
+  object-position:center top!important;
+  opacity:1!important;
+  visibility:visible!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  transform:none!important;
+  clip-path:none!important;
+}
+main > .hero > .particle-layer{display:none!important}
+main > .hero > .hero-content{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  position:relative!important;
+  z-index:2!important;
+  flex:0 0 auto!important;
+  width:min(900px,92%)!important;
+  max-width:900px!important;
+  margin:-24px auto 0!important;
+  padding:0 0 42px!important;
+  text-align:center!important;
+  color:#111!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+main > .hero .hero-content .eyebrow{
+  display:block!important;
+  width:auto!important;
+  max-width:100%!important;
+  margin:0 auto 15px!important;
+  padding:0!important;
+  color:#555!important;
+  background:transparent!important;
+  border:0!important;
+  font-size:9px!important;
+  line-height:1.5!important;
+  letter-spacing:.2em!important;
+  text-align:center!important;
+  text-shadow:none!important;
+}
+main > .hero .hero-content .eyebrow:before,
+main > .hero .hero-content .eyebrow:after{content:none!important;display:none!important}
+main > .hero .hero-content h1{
+  width:100%!important;
+  max-width:850px!important;
+  margin:0 auto 13px!important;
+  color:#090909!important;
+  font-size:clamp(44px,7vw,82px)!important;
+  line-height:.94!important;
+  letter-spacing:-.055em!important;
+  text-align:center!important;
+  overflow-wrap:normal!important;
+  text-shadow:none!important;
+}
+main > .hero .hero-content p{
+  width:100%!important;
+  max-width:480px!important;
+  margin:0 auto!important;
+  padding:0 8px!important;
+  color:#383838!important;
+  font-size:12px!important;
+  line-height:1.7!important;
+  text-align:center!important;
+  text-shadow:none!important;
+}
+main > .hero .hero-content .btn.light{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:min(100%,520px)!important;
+  min-height:48px!important;
+  margin:18px auto 0!important;
+  padding:0 22px!important;
+  color:#fff!important;
+  background:#090909!important;
+  border:1px solid #090909!important;
+  box-shadow:none!important;
+  text-align:center!important;
 }
 @media(max-width:700px){
-  main .hero .hero-content{
-    padding:168px 0 18px!important;
+  main > .hero .hero-bg:after{height:22%!important}
+  main > .hero .hero-content{
+    width:92%!important;
+    margin-top:-18px!important;
+    padding-bottom:30px!important;
+  }
+  main > .hero .hero-content .eyebrow{
+    margin-bottom:12px!important;
+    color:#555!important;
+    font-size:8px!important;
+    letter-spacing:.17em!important;
+  }
+  main > .hero .hero-content h1{
+    max-width:100%!important;
+    margin-bottom:10px!important;
+    font-size:clamp(39px,10.7vw,58px)!important;
+    line-height:.96!important;
+    letter-spacing:-.05em!important;
+  }
+  main > .hero .hero-content p{
+    max-width:360px!important;
+    font-size:11px!important;
+    line-height:1.65!important;
+  }
+  main > .hero .hero-content .btn.light{
+    width:100%!important;
+    min-height:46px!important;
+    margin-top:15px!important;
   }
 }
-@media(min-width:701px){
-  main .hero .hero-content{
-    padding-top:205px!important;
-  }
+@media(prefers-reduced-motion:reduce){
+  main > .hero *{animation:none!important;transition:none!important}
 }
 </style>
 
