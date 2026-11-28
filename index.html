@@ -574,7 +574,10 @@ footer{background:#050505;color:#f2f2f2;padding:60px 5vw 28px;border-top:1px sol
 .delivery-warning{display:grid;grid-template-columns:44px 1fr;gap:13px;align-items:start;margin:18px 0;padding:17px;border:2px solid #d97706;background:linear-gradient(135deg,rgba(217,119,6,.16),rgba(217,119,6,.045));color:#fff}
 .delivery-warning-mark{font:700 42px/1 Arial,sans-serif;color:#f59e0b;text-align:center}
 .delivery-warning strong{display:block;font-size:13px;letter-spacing:.08em;margin:0 0 7px;color:#ffc46b}
-.delivery-warning p{margin:0;color:#eee;font-size:12px;line-height:1.65}
+.delivery-warning p{margin:0;color:#eee;font-size:13px;line-height:1.7}
+.delivery-warning .delivery-return-line{display:flex;flex-direction:column;gap:5px;margin:12px 0;color:#f2f2f2;font-size:13px;line-height:1.65}
+.delivery-warning .delivery-return-line strong{display:block;margin:0;color:#f0a34a;font-size:12px;font-weight:700;letter-spacing:.055em;line-height:1.5}
+.delivery-warning .delivery-return-line span{color:#f2f2f2;font-size:13px;line-height:1.65}
 .checkout .delivery-warning{margin:18px 0 20px}
 @media(max-width:520px){.delivery-warning{grid-template-columns:34px 1fr;padding:13px;gap:9px}.delivery-warning-mark{font-size:36px}}
 .contact-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
@@ -3336,10 +3339,7 @@ footer .footer-top a.footer-contact-link:hover{
    <div>
     <strong>ВАЖНО! ВОЗВРАТНАЯ СУММА ПРИ ДОСТАВКЕ</strong>
     <p>При отправке заказа дополнительно согласовывается возвратная сумма — 50% от стоимости доставки. Её размер зависит от выбранной службы доставки (СДЭК, Почта России или Яндекс Доставка) и рассчитанного тарифа. Точную сумму менеджер сообщит после проверки маршрута — до оплаты.</p>
-    <div style="margin:14px 0;padding:18px 18px;border:1px solid #d97706;background:#ffffff;border-radius:10px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.06)">
-     <div style="font-size:clamp(19px,3vw,22px);font-weight:900;line-height:1.3;letter-spacing:.01em;color:#c45b16">ЗАБРАЛ ЗАКАЗ — ПОЛУЧИШЬ СВОИ 50% ОБРАТНО!</div>
-     <div style="font-size:14px;font-weight:650;line-height:1.55;color:#171717;margin-top:9px">Если забираешь посылку из ПВЗ, мы вернём тебе деньги, внесённые на случай возврата.</div>
-    </div>
+    <p class="delivery-return-line"><strong>ЗАБРАЛ ЗАКАЗ — ПОЛУЧИШЬ СВОИ 50% ОБРАТНО!</strong><span>Если забираешь посылку из ПВЗ, мы вернём тебе деньги, внесённые на случай возврата.</span></p>
     <p>Если посылка не будет получена и вернётся отправителю, внесённая сумма предназначена для покрытия расходов на обратную доставку. Точный расчёт и условия менеджер сообщит заранее.</p>
    </div>
   </div>
