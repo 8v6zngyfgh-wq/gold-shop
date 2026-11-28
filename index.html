@@ -4018,6 +4018,7 @@ function renderSuggestionBox(id,suggestions,onChoose){
  box.classList.add('open');
 }
 function chooseCity(value){
+ setSuggestionStatus('citySuggestStatus','');setSuggestionStatus('addressSuggestStatus','');
  $('customerCity').value=value;
  closeSuggestionBox('citySuggestions');
  $('customerAddress').value='';
@@ -4025,6 +4026,7 @@ function chooseCity(value){
  clearError('cityError');clearError('addressError');
 }
 function chooseAddress(value){
+ setSuggestionStatus('addressSuggestStatus','');
  $('customerAddress').value=value;
  closeSuggestionBox('addressSuggestions');
  clearError('addressError');
@@ -4056,13 +4058,14 @@ async function requestAddressSuggestions(query,kind,cityValue=''){
 $('customerCity').addEventListener('input',()=>{
  const value=$('customerCity').value.trim();
  clearError('cityError');clearTimeout(cityTimer);
+ setSuggestionStatus('citySuggestStatus','');setSuggestionStatus('addressSuggestStatus','');
  closeSuggestionBox('addressSuggestions');$('customerAddress').value='';
  if(value.length<1){cityRequest++;closeSuggestionBox('citySuggestions');return}
  cityTimer=setTimeout(()=>requestAddressSuggestions(value,'city'),220);
 });
 $('customerAddress').addEventListener('input',()=>{
  const value=$('customerAddress').value.trim();
- clearError('addressError');clearTimeout(addressTimer);
+ clearError('addressError');clearTimeout(addressTimer);setSuggestionStatus('addressSuggestStatus','');
  if(value.length<2||$('customerCity').value.trim().length<2){addressRequest++;closeSuggestionBox('addressSuggestions');return}
  addressTimer=setTimeout(()=>requestAddressSuggestions(value,'address',$('customerCity').value.trim()),250);
 });
