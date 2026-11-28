@@ -3964,6 +3964,113 @@ main > .hero > .hero-bg img.hero-campaign-image{
 }
 </style>
 
+
+<style id="gold-shop-global-smooth-finish">
+/* A consistent, restrained motion language across the storefront */
+html{scroll-behavior:smooth}
+:where(a,button,.product-card,.promo,.puffer-editorial-card,.tg-tab,.trust-card){
+  -webkit-tap-highlight-color:transparent;
+}
+:where(button,a,.tg-tab,.product-card,.promo,.puffer-editorial-card){
+  transition-timing-function:cubic-bezier(.22,.61,.36,1);
+}
+:where(.btn,.text-link,.tg-tab,.tg-app-header-cart,.quick-add){
+  transition-property:color,background-color,border-color,box-shadow,opacity,transform;
+  transition-duration:.32s;
+  transition-timing-function:cubic-bezier(.22,.61,.36,1);
+}
+:where(.product-media img,.promo-visual,.promo:after,.editorial-image img,.puffer-editorial-card img){
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+}
+
+/* PUFFER EDITORIAL: soften image edges into the dark campaign card */
+.puffer-editorial-card{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  background:#171717!important;
+  border-radius:2px;
+}
+.puffer-editorial-card img{
+  position:relative!important;
+  z-index:0!important;
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  aspect-ratio:16/9!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  transform:translateZ(0);
+  transition:transform 1.15s cubic-bezier(.2,.7,.2,1),filter .8s ease!important;
+}
+.puffer-editorial-card:after{
+  content:""!important;
+  position:absolute!important;
+  z-index:1!important;
+  inset:0!important;
+  pointer-events:none!important;
+  background:
+    linear-gradient(to bottom,#17171755 0%,transparent 18%,transparent 62%,#171717 100%),
+    linear-gradient(to right,#17171755 0%,transparent 13%,transparent 87%,#17171755 100%)!important;
+  opacity:.72!important;
+  transition:opacity .8s ease!important;
+}
+.puffer-editorial-card figcaption{
+  z-index:2!important;
+  bottom:17px!important;
+  color:#fff!important;
+  text-shadow:0 1px 12px rgba(0,0,0,.62)!important;
+  transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .45s ease!important;
+}
+@media(hover:hover) and (pointer:fine){
+  .puffer-editorial-card:hover img{transform:scale(1.018)!important;filter:brightness(.96)}
+  .puffer-editorial-card:hover:after{opacity:.9!important}
+  .puffer-editorial-card:hover figcaption{transform:translateY(-3px)}
+}
+@media(max-width:620px){
+  .puffer-editorial-card:after{
+    background:
+      linear-gradient(to bottom,#17171738 0%,transparent 16%,transparent 60%,#171717 100%),
+      linear-gradient(to right,#17171738 0%,transparent 9%,transparent 91%,#17171738 100%)!important;
+    opacity:.8!important;
+  }
+}
+
+/* Softer transitions between image-led campaign blocks and the page */
+.puffer-editorial{
+  position:relative;
+  isolation:isolate;
+}
+.puffer-editorial-head h2,
+.puffer-editorial-head p,
+.puffer-editorial-head .kicker{
+  transition:color .4s ease,opacity .4s ease;
+}
+.promo,.product-card,.trust-card,.editorial-image{
+  transition:transform .65s cubic-bezier(.2,.7,.2,1),box-shadow .65s ease,border-color .4s ease!important;
+}
+.product-media:after,.promo:after{
+  transition:opacity .65s ease!important;
+}
+.product-media img,.editorial-product-photo,.promo-product-photo{
+  transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .6s ease,filter .6s ease!important;
+}
+:where(button,a,input,select,textarea):focus-visible{
+  outline:2px solid currentColor!important;
+  outline-offset:3px!important;
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+
 </head>
 
 <body>
