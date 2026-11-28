@@ -3348,15 +3348,17 @@ footer .footer-top a.footer-contact-link:hover{
   <div class="address-wrap">
    <input id="customerCity" name="city" required maxlength="100" autocomplete="address-level2" placeholder="Начни вводить название города">
    <div class="address-suggestions" id="citySuggestions"></div>
+   <div class="address-hint suggestion-status" id="citySuggestStatus" aria-live="polite"></div>
   </div>
   <div class="field-error" id="cityError"></div>
 
-  <label for="customerAddress">Точный адрес или пункт выдачи (ПВЗ) *</label>
+  <label for="customerAddress">Полный адрес доставки или выбранного ПВЗ *</label>
   <div class="address-wrap">
-   <textarea id="customerAddress" name="address" required maxlength="500" autocomplete="street-address" placeholder="Начни вводить улицу, дом или адрес ПВЗ"></textarea>
+   <textarea id="customerAddress" name="address" required maxlength="500" autocomplete="street-address" placeholder="Улица, дом, название или номер ПВЗ"></textarea>
    <div class="address-suggestions" id="addressSuggestions"></div>
+   <div class="address-hint suggestion-status" id="addressSuggestStatus" aria-live="polite"></div>
   </div>
-  <div class="address-hint" id="addressHint">Укажи точный адрес или пункт выдачи для доставки.</div>
+  <div class="address-hint" id="addressHint">Если выбираешь ПВЗ, укажи именно выбранный пункт: его название или номер и полный адрес — улицу и номер дома. Одной улицы без дома недостаточно. Подсказки адреса не являются списком пунктов выдачи.</div>
   <div class="field-error" id="addressError"></div>
 
 
@@ -3980,8 +3982,8 @@ function updateDeliveryFields(){
   cityInput.readOnly=false;
   addressInput.readOnly=false;
   $('addressHint').textContent=method
-   ? 'Стоимость доставки уточнит менеджер после оформления заказа.'
-   : 'Укажи точный адрес или пункт выдачи для доставки.';
+   ? 'Если выбираешь ПВЗ, укажи именно выбранный пункт: его название или номер и полный адрес — улицу и номер дома. Одной улицы без дома недостаточно. Список самих ПВЗ пока не подключён — выбери точку у перевозчика и перенеси её адрес сюда. Стоимость доставки уточнит менеджер.'
+   : 'Укажи полный адрес. Для ПВЗ — название или номер выбранного пункта, улицу и номер дома.';
  }
 
  clearError('deliveryMethodError');
@@ -3993,13 +3995,23 @@ $('deliveryMethod').addEventListener('change',updateDeliveryFields);
 
 /* АВТОПОДСКАЗКИ DADATA: ГОРОД И АДРЕС */
 let cityTimer=null,cityRequest=0;
+function setSuggestionStatus(id,message=''){
+ const el=$(id);if(!el)return;
+ el.textContent=message;
+ el.style.display=message?'block':'none';
+}
 function closeSuggestionBox(id){
  const box=$(id);if(!box)return;
  box.classList.remove('open');box.innerHTML='';box._suggestions=[];
 }
 function renderSuggestionBox(id,suggestions,onChoose){
  const box=$(id);
- if(!suggestions.length){closeSuggestionBox(id);return}
+ if(!suggestions.length){
+  closeSuggestionBox(id);
+  setSuggestionStatus(id==='citySuggestions'?'citySuggestStatus':'addressSuggestStatus','Подходящих вариантов не найдено. Попробуй ввести больше букв или проверь написание.');
+  return;
+ }
+ setSuggestionStatus(id==='citySuggestions'?'citySuggestStatus':'addressSuggestStatus','');
  box.innerHTML=suggestions.map((item,index)=>`<div class="address-suggestion" data-suggestion-index="${index}">${escapeHtml(item.value)}</div>`).join('');
  box._suggestions=suggestions;
  box._onChoose=onChoose;
@@ -4025,12 +4037,19 @@ async function requestAddressSuggestions(query,kind,cityValue=''){
    method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
    body:JSON.stringify({query,kind,city:cityValue})
   });
-  if(!response.ok)throw new Error('Address suggestions unavailable');
-  const data=await response.json();
+  const data=await response.json().catch(()=>({}));
   if(requestId!==(isCity?cityRequest:addressRequest))return;
+  if(!response.ok){
+   closeSuggestionBox(isCity?'citySuggestions':'addressSuggestions');
+   setSuggestionStatus(isCity?'citySuggestStatus':'addressSuggestStatus',data.error||'Подсказки временно недоступны. Проверь подключение сервиса.');
+   return;
+  }
   renderSuggestionBox(isCity?'citySuggestions':'addressSuggestions',data.suggestions||[],isCity?chooseCity:chooseAddress);
  }catch(error){
-  if(requestId===(isCity?cityRequest:addressRequest))closeSuggestionBox(isCity?'citySuggestions':'addressSuggestions');
+  if(requestId===(isCity?cityRequest:addressRequest)){
+   closeSuggestionBox(isCity?'citySuggestions':'addressSuggestions');
+   setSuggestionStatus(isCity?'citySuggestStatus':'addressSuggestStatus','Не удалось загрузить подсказки. Проверь подключение и попробуй ещё раз.');
+  }
   console.warn('Ошибка DaData:',error);
  }
 }
