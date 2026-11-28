@@ -1089,7 +1089,7 @@ app.get("/api/orders/:id", rateLimit({ windowMs: 10 * 60_000, max: 15, scope: "o
       return res.status(404).json({ error: "Заказ не найден. Проверь номер и контакт." });
     }
     const { data: items, error: itemsError } = await supabase.from("order_items")
-      .select("product_name, selected_color, selected_size, quantity").eq("order_id", orderId);
+      .select("product_name, selected_color, selected_size, quantity").eq("order_id", order.id);
     if (itemsError) throw itemsError;
     res.set("Cache-Control", "no-store");
     // The phone is used only to verify ownership; never echo it in the public response.
