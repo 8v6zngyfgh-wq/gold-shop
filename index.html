@@ -3369,6 +3369,49 @@ header{
 }
 </style>
 
+
+<style id="gold-shop-small-text-contrast">
+/* Не делаем второстепенный текст слишком бледным на белых поверхностях */
+.section .kicker,
+.catalog-intro .kicker,
+.puffer-editorial-head .kicker,
+.catalog-count,
+.catalog-intro p,
+.puffer-editorial-head p,
+.product-meta,
+.catalog .product-meta,
+.catalog .price-old,
+.modal-price-old,
+.order-tracking-hint,
+.address-hint,
+.field-error{
+ color:#666!important;
+}
+input::placeholder,
+textarea::placeholder,
+select:invalid,
+.catalog-search input::placeholder{
+ color:#707070!important;
+ opacity:1!important;
+ -webkit-text-fill-color:#707070!important;
+}
+.modal-details .modal-note,
+.product-card .product-stock,
+.catalog .product-stock{color:#626262!important}
+.modal-details .modal-add:disabled{
+ color:#555!important;
+ background:#e7e6e2!important;
+ border-color:#d4d3ce!important;
+ opacity:1!important;
+}
+@media (prefers-contrast:more){
+ .section .kicker,.catalog-count,.catalog-intro p,.puffer-editorial-head p,
+ .product-meta,.catalog .price-old,.modal-price-old,
+ .order-tracking-hint,.address-hint{color:#444!important}
+ input::placeholder,textarea::placeholder,select:invalid{color:#555!important;-webkit-text-fill-color:#555!important}
+}
+</style>
+
 </head>
 
 <body>
