@@ -611,17 +611,32 @@ function requireMiniAppAdmin(req, res, next) {
   next();
 }
 
-app.post("/api/address/suggest", rateLimit({ windowMs: 60_000, max: 20, scope: "address-suggest" }), async (req, res) => {
+app.post("/api/address/suggest", rateLimit({ windowMs: 60_000, max: 45, scope: "address-suggest" }), async (req, res) => {
   res.set("Cache-Control", "no-store");
   const token = process.env.DADATA_API_TOKEN;
   const query = typeof req.body?.query === "string" ? req.body.query.trim() : "";
-  if (query.length < 3 || query.length > 120) {
-    return res.status(400).json({ error: "Введи не менее 3 символов адреса." });
+  const kind = req.body?.kind === "city" ? "city" : "address";
+  const city = typeof req.body?.city === "string" ? req.body.city.trim().slice(0, 120) : "";
+  const minLength = kind === "city" ? 1 : 1;
+  if (query.length < minLength || query.length > 120) {
+    return res.status(400).json({ error: "Введи начало названия." });
+  }
+  if (kind === "address" && city.length < 2) {
+    return res.status(400).json({ error: "Сначала выбери город." });
   }
   if (!token) {
-    return res.status(503).json({ error: "Подсказки адреса пока не подключены. Введи адрес вручную." });
+    return res.status(503).json({ error: "Подсказки пока не подключены. Введи данные вручную." });
   }
   try {
+    const requestBody = kind === "city"
+      ? { query, count: 10, from_bound: { value: "city" }, to_bound: { value: "city" } }
+      : {
+          query,
+          count: 10,
+          locations: [{ city }],
+          from_bound: { value: "street" },
+          to_bound: { value: "house" }
+        };
     const upstream = await fetch("https://suggestions.dadata.ru/suggestions/api/4_1/rs/suggest/address", {
       method: "POST",
       headers: {
@@ -629,20 +644,24 @@ app.post("/api/address/suggest", rateLimit({ windowMs: 60_000, max: 20, scope: "
         "Accept": "application/json",
         "Authorization": "Token " + token
       },
-      body: JSON.stringify({ query, count: 8 }),
-      signal: AbortSignal.timeout(5000)
+      body: JSON.stringify(requestBody),
+      signal: AbortSignal.timeout(6000)
     });
     const payload = await upstream.json().catch(() => ({}));
     if (!upstream.ok) {
       console.error("DaData upstream error:", upstream.status);
-      return res.status(502).json({ error: "Подсказки адреса временно недоступны. Введи адрес вручную." });
+      return res.status(502).json({ error: "Подсказки временно недоступны. Введи данные вручную." });
     }
     res.set("Cache-Control", "no-store");
-    res.json({ suggestions: (Array.isArray(payload.suggestions) ? payload.suggestions : [])
-      .slice(0, 8).map(item => ({ value: String(item.value || "") })).filter(item => item.value) });
+    res.json({
+      suggestions: (Array.isArray(payload.suggestions) ? payload.suggestions : [])
+        .slice(0, 10)
+        .map(item => ({ value: String(item.value || "") }))
+        .filter(item => item.value)
+    });
   } catch (error) {
     console.error("Address suggestion proxy error:", error);
-    res.status(502).json({ error: "Не удалось получить подсказки адреса. Введи адрес вручную." });
+    res.status(502).json({ error: "Не удалось получить подсказки. Введи данные вручную." });
   }
 });
 
