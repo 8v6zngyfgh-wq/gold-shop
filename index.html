@@ -4097,6 +4097,42 @@ html{scroll-behavior:smooth}
 
 
 
+
+<style id="gold-shop-bottom-navigation-icons">
+@media(max-width:760px){
+ .tg-bottom-nav .tg-tab{
+  gap:5px!important;
+  min-height:54px!important;
+  padding:5px 2px 4px!important;
+  font-size:9px!important;
+  letter-spacing:.015em!important;
+ }
+ .tg-bottom-nav .tg-tab-icon{
+  display:block!important;
+  width:21px!important;
+  height:21px!important;
+  flex:0 0 21px!important;
+  font-size:21px!important;
+  overflow:visible!important;
+  transition:transform .25s ease,opacity .25s ease!important;
+ }
+ .tg-bottom-nav .tg-tab.active .tg-tab-icon{
+  transform:translateY(-1px)!important;
+ }
+ .tg-bottom-nav .tg-tab span{
+  display:block!important;
+  line-height:1.15!important;
+  white-space:nowrap!important;
+ }
+ .tg-bottom-nav .tg-tab i{
+  top:3px!important;
+  left:calc(50% + 13px)!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .tg-bottom-nav .tg-tab-icon{transition:none!important}
+}
+</style>
 </head>
 
 <body>
@@ -4445,10 +4481,10 @@ html{scroll-behavior:smooth}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <nav class="tg-bottom-nav" aria-label="Навигация приложения">
- <button class="tg-tab active" type="button" data-tg-tab="catalog"><span>Каталог</span></button>
- <button class="tg-tab" type="button" data-tg-tab="favorites"><span>Избранное</span><i id="tgFavDot" hidden></i></button>
- <button class="tg-tab" type="button" data-tg-tab="cart"><span>Корзина</span><i id="tgCartDot" hidden></i></button>
- <button class="tg-tab" type="button" data-tg-tab="orders"><span>Мои заказы</span></button>
+ <button class="tg-tab active" type="button" data-tg-tab="catalog"><svg class="tg-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg><span>Каталог</span></button>
+ <button class="tg-tab" type="button" data-tg-tab="favorites"><svg class="tg-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z"/></svg><span>Избранное</span><i id="tgFavDot" hidden></i></button>
+ <button class="tg-tab" type="button" data-tg-tab="cart"><svg class="tg-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h17l-1.4 12h-14L3.5 8Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg><span>Корзина</span><i id="tgCartDot" hidden></i></button>
+ <button class="tg-tab" type="button" data-tg-tab="orders"><svg class="tg-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h8l4 4V20a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2Z"/><path d="M15 3.5V8h4M8.5 12h7M8.5 16h7"/></svg><span>Мои заказы</span></button>
 </nav>
 <script>
 'use strict';
