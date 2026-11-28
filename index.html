@@ -2262,6 +2262,73 @@ input::placeholder, textarea::placeholder{
 .vpn-gate-note{display:block;margin-top:15px;font-size:10px;line-height:1.6;color:#888}
 @media(max-width:480px){.vpn-gate{padding:16px}.vpn-gate-card{padding:32px 23px}}
 
+
+/* GOLD SHOP — seamless white product photography */
+.product-media,
+.product-media img,
+.modal-gallery,
+.modal-gallery img{
+ background-color:#fff!important;
+}
+.product-media{
+ border:0!important;
+}
+.product-media:after{
+ content:none!important;
+ display:none!important;
+}
+.product-media .front-image,
+.product-media .back-image{
+ mix-blend-mode:multiply;
+}
+.modal-gallery{
+ background:#fff!important;
+}
+.modal-gallery img{
+ background:#fff!important;
+ background-image:none!important;
+ mix-blend-mode:multiply;
+}
+
+/* Larger variant selectors on desktop/laptop only */
+@media (min-width:901px) and (hover:hover) and (pointer:fine){
+ .product-modal{
+  width:min(1120px,96vw);
+  grid-template-columns:1.08fr .92fr;
+ }
+ .modal-details{
+  padding:58px 48px;
+ }
+ .modal-details .variant-title,
+ .modal-details .size-title{
+  font-size:12px;
+  margin-top:30px;
+  margin-bottom:14px;
+ }
+ .modal-details .color-options,
+ .modal-details .sizes{
+  gap:12px;
+ }
+ .modal-details .color-btn,
+ .modal-details .size-btn{
+  min-width:62px;
+  min-height:54px;
+  padding:0 22px;
+  font-size:13px;
+  letter-spacing:.04em;
+  border-width:1.5px!important;
+ }
+ .modal-details .size-help{
+  min-height:42px;
+  padding:0 16px;
+  font-size:11px;
+ }
+ .modal-details .variant-stock{
+  font-size:11px;
+  margin-top:13px;
+ }
+}
+
 </style>
 <style>
 /* GOLD SHOP — premium black editorial sections */
