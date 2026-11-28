@@ -3113,8 +3113,8 @@ footer .footer-top a.footer-contact-link:hover{
   <button type="button" class="close" id="checkoutClose" style="position:absolute;right:20px;top:15px" aria-label="Закрыть">×</button>
   <div class="kicker">ПОЧТИ ГОТОВО</div>
   <h2>Оформление</h2>
-  <p>Заполни данные получателя. Менеджер свяжется с тобой для подтверждения заказа и доставки.</p>
-  <div class="delivery-warning" role="alert"><div class="delivery-warning-mark">!</div><div><strong>ВАЖНО! ТОЧНАЯ СТОИМОСТЬ ДОСТАВКИ</strong><p>Стоимость доставки рассчитывается индивидуально и сообщается менеджером после оформления заказа. Итоговую сумму подтвердим до оплаты.</p></div></div>
+  <p>Заполни данные получателя и отправь заявку. После этого дождись сообщения от менеджера GOLD SHOP в Telegram — он подтвердит наличие товара, согласует доставку и сообщит итоговую сумму.</p>
+  <div class="delivery-warning" role="alert"><div class="delivery-warning-mark">!</div><div><strong>ВАЖНО! ДОЖДИСЬ СООБЩЕНИЯ МЕНЕДЖЕРА</strong><p>После оформления заявки дождись сообщения менеджера в Telegram. Он подтвердит наличие товара, уточнит стоимость доставки, сообщит итоговую сумму и отправит инструкцию по оплате. До этого момента переводить деньги не нужно. Онлайн-оплата на сайте не подключена.</p></div></div>
 
   <label for="customerName">ФИО получателя</label>
   <input id="customerName" name="name" autocomplete="name" required maxlength="80" placeholder="Как к тебе обращаться">
@@ -3156,12 +3156,12 @@ footer .footer-top a.footer-contact-link:hover{
 
   <label class="consent-line"><input type="checkbox" id="publicOrderConsent">Я разрешаю GOLD SHOP показывать обезличенную информацию об отправке моего заказа в истории отправок. Это необязательно и не влияет на оформление заказа.</label>
      <button class="btn" id="checkoutSubmit" type="submit">Оформить заказ</button>
-   <p class="modal-note">После оформления заказ сохранится в системе GOLD SHOP. Администратор свяжется с тобой для подтверждения.</p>
+   <p class="modal-note">После оформления просто дождись сообщения от менеджера GOLD SHOP в Telegram. Он подтвердит наличие товара, согласует доставку и пришлёт итоговую сумму вместе с инструкцией по оплате. Не переводи деньги до получения этого сообщения.</p>
  </form>
 </div>
 
 <div id="orderConfirmation" role="dialog" aria-modal="true" aria-labelledby="confirmedTitle">
- <div class="confirm-card"><div class="kicker">GOLD SHOP · ORDER RECEIVED</div><h2 id="confirmedTitle">Заказ принят.</h2><p>Сохрани полный номер заказа. По нему и контактам из оформления можно проверить статус на сайте. Магазин свяжется с тобой для подтверждения наличия, доставки и оплаты.</p><div class="confirm-code" id="confirmedOrderId"></div><button class="btn" id="copyOrderId" type="button">Скопировать номер</button><button class="btn outline" id="closeOrderConfirmation" type="button" style="width:100%;margin-top:10px">Закрыть</button></div>
+ <div class="confirm-card"><div class="kicker">GOLD SHOP · ORDER RECEIVED</div><h2 id="confirmedTitle">Заказ принят.</h2><p><strong>Что дальше?</strong> Обязательно сохрани номер заказа. Затем дождись сообщения от менеджера GOLD SHOP в Telegram: он подтвердит наличие, согласует доставку, назовёт итоговую сумму и отправит инструкции по оплате. Не переводи деньги до сообщения менеджера. Онлайн-оплата на сайте не подключена.</p><div class="confirm-code" id="confirmedOrderId"></div><button class="btn" id="copyOrderId" type="button">Скопировать номер</button><button class="btn outline" id="closeOrderConfirmation" type="button" style="width:100%;margin-top:10px">Закрыть</button></div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
