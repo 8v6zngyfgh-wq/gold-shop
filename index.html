@@ -4043,18 +4043,21 @@ function renderSuggestionBox(id,suggestions,onChoose){
  box.classList.add('open');
 }
 let selectedCityForAddress='';
+let selectedStreetForAddress='';
 function chooseCity(value,suggestion){
  setSuggestionStatus('citySuggestStatus','');setSuggestionStatus('addressSuggestStatus','');
  $('customerCity').value=value;
  selectedCityForAddress=String(suggestion?.city||'').trim()||value;
+  selectedStreetForAddress='';
  closeSuggestionBox('citySuggestions');
  $('customerAddress').value='';
  closeSuggestionBox('addressSuggestions');
  clearError('cityError');clearError('addressError');
 }
-function chooseAddress(value){
+function chooseAddress(value,suggestion){
  setSuggestionStatus('addressSuggestStatus','');
  $('customerAddress').value=value;
+ selectedStreetForAddress=String(suggestion?.street||'').trim();
  closeSuggestionBox('addressSuggestions');
  clearError('addressError');
 }
@@ -4064,7 +4067,7 @@ async function requestAddressSuggestions(query,kind,cityValue=''){
  try{
   const response=await fetch(ADDRESS_SUGGEST_URL,{
    method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-   body:JSON.stringify({query,kind,city:cityValue})
+   body:JSON.stringify({query,kind,city:cityValue,street:kind==='address'?selectedStreetForAddress:''})
   });
   const data=await response.json().catch(()=>({}));
   if(requestId!==(isCity?cityRequest:addressRequest))return;
@@ -4086,7 +4089,7 @@ $('customerCity').addEventListener('input',()=>{
  const value=$('customerCity').value.trim();
  clearError('cityError');clearTimeout(cityTimer);
  setSuggestionStatus('citySuggestStatus','');setSuggestionStatus('addressSuggestStatus','');
- closeSuggestionBox('addressSuggestions');$('customerAddress').value='';selectedCityForAddress='';
+ closeSuggestionBox('addressSuggestions');$('customerAddress').value='';selectedCityForAddress='';selectedStreetForAddress='';
  if(value.length<1){cityRequest++;closeSuggestionBox('citySuggestions');return}
  cityTimer=setTimeout(()=>requestAddressSuggestions(value,'city'),220);
 });
