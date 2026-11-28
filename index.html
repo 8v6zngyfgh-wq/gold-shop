@@ -3836,6 +3836,50 @@ select:invalid,
 }
 </style>
 
+
+<style id="gold-shop-hero-proportional-layout">
+/* Hero image is a wide campaign banner, not a tall full-screen block */
+.hero{
+ position:relative!important;display:block!important;isolation:isolate!important;
+ width:100%!important;height:auto!important;min-height:0!important;
+ aspect-ratio:16/8.2!important;max-height:620px!important;
+ overflow:hidden!important;background:#fff!important;
+}
+.hero .hero-bg{position:absolute!important;inset:0!important;z-index:0!important;overflow:hidden!important;background:#fff!important}
+.hero .hero-bg img.hero-campaign-image{
+ display:block!important;position:absolute!important;inset:0!important;
+ width:100%!important;height:100%!important;max-width:none!important;
+ object-fit:cover!important;object-position:center 48%!important;
+ opacity:1!important;visibility:visible!important;
+}
+.hero:after{
+ content:""!important;display:block!important;position:absolute!important;
+ inset:0!important;z-index:1!important;pointer-events:none!important;
+ background:linear-gradient(180deg,rgba(255,255,255,.82) 0%,rgba(255,255,255,.18) 30%,rgba(255,255,255,.08) 62%,rgba(255,255,255,.82) 100%)!important;
+}
+.hero .hero-content{
+ position:relative!important;z-index:2!important;
+ width:100%!important;max-width:1100px!important;
+ margin:0 auto!important;padding:clamp(34px,5vw,68px) 7vw 34px!important;
+ text-align:center!important;color:#111!important;
+}
+.hero .hero-content .eyebrow{color:#222!important;background:rgba(255,255,255,.76)!important}
+.hero .hero-content h1{color:#090909!important;text-shadow:0 1px 18px rgba(255,255,255,.65)!important;font-size:clamp(48px,7vw,92px)!important;line-height:.92!important;margin:16px 0 12px!important}
+.hero .hero-content p{color:#292929!important;text-shadow:0 1px 12px rgba(255,255,255,.8)!important}
+.hero .hero-content .btn.light{background:#090909!important;color:#fff!important;border-color:#090909!important}
+.hero .particle-layer{display:none!important}
+@media(max-width:700px){
+ .hero{aspect-ratio:4/5!important;max-height:620px!important}
+ .hero .hero-bg img.hero-campaign-image{object-position:center center!important}
+ .hero:after{background:linear-gradient(180deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.26) 28%,rgba(255,255,255,.08) 58%,rgba(255,255,255,.9) 100%)!important}
+ .hero .hero-content{padding:30px 6vw 25px!important}
+ .hero .hero-content h1{font-size:clamp(42px,11vw,66px)!important;margin:13px 0 10px!important}
+ .hero .hero-content p{font-size:10px!important;max-width:280px!important}
+ .hero .hero-content .btn.light{margin-top:16px!important;min-height:44px!important}
+}
+@media(prefers-reduced-motion:reduce){.hero *{animation:none!important;transition:none!important}}
+</style>
+
 </head>
 
 <body>
@@ -3869,7 +3913,7 @@ select:invalid,
 
 <main>
 <section class="hero">
- <div class="hero-bg"></div><div class="particle-layer" id="heroParticles"></div>
+ <div class="hero-bg"><img class="hero-campaign-image" src="https://dbbvnflckimugbaxkfac.supabase.co/storage/v1/object/public/product-images/hero/IMG_9441.jpeg" alt="" fetchpriority="high" decoding="async"></div><div class="particle-layer" id="heroParticles"></div>
  <div class="hero-content">
   <div class="eyebrow">GOLD SHOP · СОВРЕМЕННЫЙ СТИЛЬ</div>
   <h1>Твой стиль.<br>Твои правила.</h1>
