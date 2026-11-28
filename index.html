@@ -3970,7 +3970,7 @@ function updateDeliveryFields(){
   cityInput.readOnly=true;
   addressInput.value='Самовывоз: Нижний Новгород, ул. Чебоксарская, 29А';
   addressInput.readOnly=true;
-  closeAddressSuggestions();
+  closeSuggestionBox('citySuggestions');closeSuggestionBox('addressSuggestions');
   $('addressHint').textContent='Самовывоз бесплатный. Адрес: ул. Чебоксарская, 29А.';
  }else{
   if(cityInput.readOnly){
@@ -4204,7 +4204,7 @@ document.addEventListener('keydown',e=>{
   closeProduct();
   closeCart();
   $('checkoutModal').classList.remove('open');
-  closeAddressSuggestions();
+  closeSuggestionBox('citySuggestions');closeSuggestionBox('addressSuggestions');
  }
 });
 
