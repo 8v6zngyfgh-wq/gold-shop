@@ -4071,6 +4071,29 @@ html{scroll-behavior:smooth}
 }
 </style>
 
+
+<style id="gold-shop-restore-functional-icons">
+/* Keep useful interaction symbols; decorative emoji arrows remain removed */
+.favorite{
+ width:38px!important;height:38px!important;min-width:38px!important;
+ padding:0!important;display:grid!important;place-items:center!important;
+ border-radius:50%!important;
+}
+.favorite .favorite-glyph{
+ display:block!important;width:100%!important;
+ font:26px/1 Georgia,serif!important;
+ letter-spacing:0!important;text-align:center!important;
+}
+.gallery-arrow{
+ display:grid!important;place-items:center!important;
+ width:40px!important;height:40px!important;
+ padding:0!important;font:32px/1 Georgia,serif!important;
+}
+@media(max-width:620px){
+ .gallery-arrow{width:36px!important;height:36px!important;font-size:29px!important}
+}
+</style>
+
 </head>
 
 <body>
@@ -4323,8 +4346,8 @@ html{scroll-behavior:smooth}
  <div class="product-modal">
   <div class="modal-gallery">
    <img id="modalImage" src="" alt="Фото товара">
-   <button class="gallery-arrow prev" id="galleryPrev" aria-label="Предыдущее фото">Назад</button>
-   <button class="gallery-arrow next" id="galleryNext" aria-label="Следующее фото">Далее</button>
+   <button class="gallery-arrow prev" id="galleryPrev" aria-label="Предыдущее фото">‹</button>
+   <button class="gallery-arrow next" id="galleryNext" aria-label="Следующее фото">›</button>
    <div class="gallery-dots" id="galleryDots"></div>
     <div class="gallery-counter" id="galleryCounter" aria-live="polite">01 / 01</div>
   </div>
@@ -4736,7 +4759,7 @@ function renderProducts(){
     ${p.images[1]&&p.images[1]!==p.images[0]?`<img class="back-image" src="${escapeAttr(p.images[1])}" alt="${escapeAttr(p.name)} — фото 2" loading="lazy">`:''}
     ${p.tag&&p.tag!=='GOLD SHOP'?'<span class="product-tag">'+escapeHtml(p.tag)+'</span>':''}
     ${p.oldPrice>p.price?'<span class="product-sale-badge">СКИДКА · −'+discountPercent(p)+'%</span>':''}
-    <button class="favorite ${favorites.has(p.id)?'active':''}" data-favorite="${escapeAttr(p.id)}" aria-label="${favorites.has(p.id)?'Убрать из избранного':'Добавить в избранное'}"><span class="favorite-glyph">В избранное</span></button>
+    <button class="favorite ${favorites.has(p.id)?'active':''}" data-favorite="${escapeAttr(p.id)}" aria-label="${favorites.has(p.id)?'Убрать из избранного':'Добавить в избранное'}"><span class="favorite-glyph" aria-hidden="true">${favorites.has(p.id)?'♥':'♡'}</span></button>
     <button class="quick-add" data-quick="${escapeAttr(p.id)}">Выбрать размер</button>
    </div>
    <div class="product-info">
@@ -4801,7 +4824,7 @@ $('productGrid').addEventListener('click',e=>{
   if(adding)favorites.add(id);else favorites.delete(id);
   fav.classList.toggle('active',adding);
   fav.classList.remove('favorite-burst');
-  fav.querySelector('.favorite-glyph').textContent=adding?'Убрать':'В избранное';
+  fav.querySelector('.favorite-glyph').textContent=adding?'♥':'♡';
   fav.setAttribute('aria-label',adding?'Убрать из избранного':'Добавить в избранное');
   void fav.offsetWidth;
   fav.classList.add('favorite-burst');
