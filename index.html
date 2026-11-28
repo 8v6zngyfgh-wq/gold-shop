@@ -4042,9 +4042,11 @@ function renderSuggestionBox(id,suggestions,onChoose){
  box._onChoose=onChoose;
  box.classList.add('open');
 }
-function chooseCity(value){
+let selectedCityForAddress='';
+function chooseCity(value,suggestion){
  setSuggestionStatus('citySuggestStatus','');setSuggestionStatus('addressSuggestStatus','');
  $('customerCity').value=value;
+ selectedCityForAddress=String(suggestion?.city||'').trim()||value;
  closeSuggestionBox('citySuggestions');
  $('customerAddress').value='';
  closeSuggestionBox('addressSuggestions');
@@ -4084,7 +4086,7 @@ $('customerCity').addEventListener('input',()=>{
  const value=$('customerCity').value.trim();
  clearError('cityError');clearTimeout(cityTimer);
  setSuggestionStatus('citySuggestStatus','');setSuggestionStatus('addressSuggestStatus','');
- closeSuggestionBox('addressSuggestions');$('customerAddress').value='';
+ closeSuggestionBox('addressSuggestions');$('customerAddress').value='';selectedCityForAddress='';
  if(value.length<1){cityRequest++;closeSuggestionBox('citySuggestions');return}
  cityTimer=setTimeout(()=>requestAddressSuggestions(value,'city'),220);
 });
@@ -4092,13 +4094,13 @@ $('customerAddress').addEventListener('input',()=>{
  const value=$('customerAddress').value.trim();
  clearError('addressError');clearTimeout(addressTimer);setSuggestionStatus('addressSuggestStatus','');
  if(value.length<2||$('customerCity').value.trim().length<2){addressRequest++;closeSuggestionBox('addressSuggestions');return}
- addressTimer=setTimeout(()=>requestAddressSuggestions(value,'address',$('customerCity').value.trim()),250);
+ addressTimer=setTimeout(()=>requestAddressSuggestions(value,'address',selectedCityForAddress||$('customerCity').value.trim()),250);
 });
 ['citySuggestions','addressSuggestions'].forEach(id=>{
  $(id).addEventListener('click',e=>{
   const item=e.target.closest('[data-suggestion-index]');if(!item)return;
   const suggestion=$(id)._suggestions?.[Number(item.dataset.suggestionIndex)];
-  if(suggestion)$(id)._onChoose?.(suggestion.value);
+  if(suggestion)$(id)._onChoose?.(suggestion.value,suggestion);
  });
 });
 document.addEventListener('click',e=>{
