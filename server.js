@@ -282,7 +282,7 @@ const helpText = [
   "✦ <b>Заказ</b> — выбери товар, размер и оформи заявку через корзину.",
   "✦ <b>Оплата</b> — онлайн-оплата пока не подключена. Менеджер отдельно подтвердит наличие, доставку и итоговую сумму до оплаты.",
   "✦ <b>Доставка</b> — доступные варианты отображаются при оформлении. Стоимость и детали подтверждаются отдельно.",
-  "✦ <b>Статус заказа</b> — проверь его на сайте или командой /track НОМЕР_ЗАКАЗА ТЕЛЕФОН.",
+  "✦ <b>Статус заказа</b> — проверь его на сайте, указав номер заказа или трек-номер и телефон.",
   "",
   "Новости и обновления магазина публикуются в нашем Telegram-канале."
 ].join("\n");
@@ -1065,15 +1065,18 @@ app.get("/api/public/reviews", rateLimit({ windowMs: 60_000, max: 30, scope: "pu
 
 app.get("/api/orders/:id", rateLimit({ windowMs: 10 * 60_000, max: 15, scope: "order-lookup" }), async (req, res) => {
   res.set("Cache-Control", "no-store");
-  const orderId = String(req.params.id || "");
+  const orderId = String(req.params.id || "").trim();
   const contact = String(req.query.contact || "").trim();
-  if (!UUID_PATTERN.test(orderId) || contact.length < 5 || contact.length > 100) {
-    return res.status(400).json({ error: "Укажи номер заказа и контакт, который использовался при оформлении." });
+  if (!orderId || orderId.length > 100 || contact.length < 5 || contact.length > 100) {
+    return res.status(400).json({ error: "Укажи номер заказа или трек-номер и телефон, который использовался при оформлении." });
   }
   try {
-    const { data: order, error } = await supabase.from("orders")
-      .select("id, customer_name, phone, contact_method, delivery_method, city, status, total, tracking_number, tracking_url, created_at")
-      .eq("id", orderId).maybeSingle();
+    let orderQuery = supabase.from("orders")
+      .select("id, customer_name, phone, contact_method, delivery_method, city, status, total, tracking_number, tracking_url, created_at");
+    orderQuery = UUID_PATTERN.test(orderId)
+      ? orderQuery.eq("id", orderId)
+      : orderQuery.eq("tracking_number", orderId);
+    const { data: order, error } = await orderQuery.maybeSingle();
     if (error) throw error;
     const normalizeContact = value => String(value || "").trim().replace(/^@/, "").toLowerCase();
     const suppliedContact = order?.contact_method === "phone"
@@ -1095,6 +1098,29 @@ app.get("/api/orders/:id", rateLimit({ windowMs: 10 * 60_000, max: 15, scope: "o
   } catch (error) {
     console.error("Order lookup API error:", error);
     res.status(503).json({ error: "Не удалось проверить заказ. Попробуй позже." });
+  }
+});
+
+app.post("/api/orders/recover", rateLimit({ windowMs: 10 * 60_000, max: 8, scope: "order-recovery" }), async (req, res) => {
+  res.set("Cache-Control", "no-store");
+  const phone = String(req.body?.phone || "").replace(/\D/g, "");
+  const username = String(req.body?.telegram_username || "").trim().replace(/^@/, "").toLowerCase();
+  if (phone.length < 10 || phone.length > 15 || !/^[a-z][a-z0-9_]{4,31}$/.test(username)) {
+    return res.status(400).json({ error: "Проверь телефон и Telegram username." });
+  }
+  try {
+    const { data: candidates, error } = await supabase.from("orders")
+      .select("id, phone, comment, status, tracking_number, created_at")
+      .eq("phone", phone).order("created_at", { ascending: false }).limit(20);
+    if (error) throw error;
+    const matches = (candidates || []).filter(order => {
+      const match = String(order.comment || "").match(/(?:^|\n)Telegram username:\s*@?([A-Za-z0-9_]+)/i);
+      return match && match[1].toLowerCase() === username;
+    }).slice(0, 10).map(({ id, status, tracking_number, created_at }) => ({ id, status, tracking_number, created_at }));
+    return res.json({ orders: matches });
+  } catch (error) {
+    console.error("Order recovery API error:", error);
+    return res.status(503).json({ error: "Не удалось найти заказы. Попробуй позже." });
   }
 });
 
@@ -1168,10 +1194,13 @@ app.post("/api/orders", rateLimit({ windowMs: 10 * 60_000, max: 10, scope: "crea
 const contactMethod = String(body.contact_method || "").trim();
 const deliveryMethod = String(body.delivery_method || "").trim();
 const contact = String(body.contact || "").trim();
+const phoneDigits = contact.replace(/\D/g, "");
+const telegramUsername = String(body.telegram_username || "").trim().replace(/^@/, "");
 const email = String(body.email || "").trim().toLowerCase();
 const city = String(body.city || "").trim();
 const deliveryAddress = String(body.delivery_address || "").trim();
-const comment = String(body.comment || "").trim();
+const customerComment = String(body.comment || "").trim();
+const comment = [customerComment, "Telegram username: @" + telegramUsername].filter(Boolean).join("\n");
 const requestedItems = body.items;
 
     if (customerName.length < 2 || customerName.length > 80) {
@@ -1194,22 +1223,11 @@ if (!Object.prototype.hasOwnProperty.call(DELIVERY_METHODS, deliveryMethod)) {
   });
 }
 
-if (contactMethod === "telegram") {
-      const username = contact.replace(/^@/, "");
-
-      if (!/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(username)) {
-        return res.status(400).json({
-          error: "Проверь Telegram username."
-        });
-      }
-    } else {
-      const digits = contact.replace(/\D/g, "");
-
-      if (digits.length < 10 || digits.length > 15) {
-        return res.status(400).json({
-          error: "Проверь номер телефона."
-        });
-      }
+if (phoneDigits.length < 10 || phoneDigits.length > 15) {
+      return res.status(400).json({ error: "Проверь номер телефона." });
+    }
+    if (!/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(telegramUsername)) {
+      return res.status(400).json({ error: "Укажи корректный Telegram username." });
     }
 
     if (city.length < 2 || city.length > 100) {
@@ -1319,7 +1337,7 @@ if (contactMethod === "telegram") {
       .from("orders")
       .insert({
         customer_name: customerName,
-        phone: contact,
+        phone: phoneDigits,
         email,
         contact_method: contactMethod,
         delivery_method: deliveryMethod,
