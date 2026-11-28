@@ -1114,7 +1114,7 @@ app.post("/api/orders/recover", rateLimit({ windowMs: 10 * 60_000, max: 8, scope
       .eq("phone", phone).order("created_at", { ascending: false }).limit(20);
     if (error) throw error;
     const matches = (candidates || []).filter(order => {
-      const match = String(order.comment || "").match(/(?:^|\n)Telegram username:\s*@?([A-Za-z0-9_]+)/i);
+      const match = String(order.comment || "").match(/Telegram username:\s*@?([A-Za-z0-9_]+)$/i);
       return match && match[1].toLowerCase() === username;
     }).slice(0, 10).map(({ id, status, tracking_number, created_at }) => ({ id, status, tracking_number, created_at }));
     return res.json({ orders: matches });
