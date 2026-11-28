@@ -586,7 +586,7 @@ footer{background:#050505;color:#f2f2f2;padding:60px 5vw 28px;border-top:1px sol
 .field-error{display:none;color:#ff7777;font-size:10px;margin-top:7px;line-height:1.5}
 .field-error.show{display:block}
 .address-wrap{position:relative}
-.address-suggestions{position:absolute;z-index:15;top:100%;left:0;right:0;background:#171717;border:1px solid #555;max-height:230px;overflow:auto;display:none;box-shadow:0 12px 25px #0009}
+.address-suggestions{position:absolute;z-index:35;top:calc(100% + 4px);left:0;right:0;background:#171717;border:1px solid #555;max-height:230px;overflow:auto;display:none;box-shadow:0 12px 25px #0009;border-radius:4px}
 .address-suggestions.open{display:block}
 .address-suggestion{padding:12px 13px;border-bottom:1px solid #ffffff16;font-size:11px;line-height:1.5;cursor:pointer}
 .address-suggestion:hover{background:#292929}
@@ -3345,12 +3345,15 @@ footer .footer-top a.footer-contact-link:hover{
   </div>
 
   <label for="customerCity">Город</label>
-  <input id="customerCity" name="city" required maxlength="100" autocomplete="address-level2" placeholder="Например, Нижний Новгород">
+  <div class="address-wrap">
+   <input id="customerCity" name="city" required maxlength="100" autocomplete="address-level2" placeholder="Начни вводить название города">
+   <div class="address-suggestions" id="citySuggestions"></div>
+  </div>
   <div class="field-error" id="cityError"></div>
 
   <label for="customerAddress">Точный адрес или пункт выдачи (ПВЗ) *</label>
   <div class="address-wrap">
-   <textarea id="customerAddress" name="address" required maxlength="500" autocomplete="street-address" placeholder="Укажи улицу, дом или адрес пункта выдачи"></textarea>
+   <textarea id="customerAddress" name="address" required maxlength="500" autocomplete="street-address" placeholder="Начни вводить улицу, дом или адрес ПВЗ"></textarea>
    <div class="address-suggestions" id="addressSuggestions"></div>
   </div>
   <div class="address-hint" id="addressHint">Укажи точный адрес или пункт выдачи для доставки.</div>
@@ -3988,58 +3991,73 @@ function updateDeliveryFields(){
 
 $('deliveryMethod').addEventListener('change',updateDeliveryFields);
 
-/* АВТОПОДСКАЗКИ DADATA */
-function closeAddressSuggestions(){
- $('addressSuggestions').classList.remove('open');
- $('addressSuggestions').innerHTML='';
+/* АВТОПОДСКАЗКИ DADATA: ГОРОД И АДРЕС */
+let cityTimer=null,cityRequest=0;
+function closeSuggestionBox(id){
+ const box=$(id);if(!box)return;
+ box.classList.remove('open');box.innerHTML='';box._suggestions=[];
+}
+function renderSuggestionBox(id,suggestions,onChoose){
+ const box=$(id);
+ if(!suggestions.length){closeSuggestionBox(id);return}
+ box.innerHTML=suggestions.map((item,index)=>`<div class="address-suggestion" data-suggestion-index="${index}">${escapeHtml(item.value)}</div>`).join('');
+ box._suggestions=suggestions;
+ box._onChoose=onChoose;
+ box.classList.add('open');
+}
+function chooseCity(value){
+ $('customerCity').value=value;
+ closeSuggestionBox('citySuggestions');
+ $('customerAddress').value='';
+ closeSuggestionBox('addressSuggestions');
+ clearError('cityError');clearError('addressError');
 }
 function chooseAddress(value){
  $('customerAddress').value=value;
- closeAddressSuggestions();
+ closeSuggestionBox('addressSuggestions');
  clearError('addressError');
 }
-async function searchAddresses(query){
- const requestId=++addressRequest;
+async function requestAddressSuggestions(query,kind,cityValue=''){
+ const isCity=kind==='city';
+ const requestId=isCity?++cityRequest:++addressRequest;
  try{
   const response=await fetch(ADDRESS_SUGGEST_URL,{
-   method:'POST',
-   headers:{'Content-Type':'application/json','Accept':'application/json'},
-   body:JSON.stringify({query})
+   method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+   body:JSON.stringify({query,kind,city:cityValue})
   });
   if(!response.ok)throw new Error('Address suggestions unavailable');
   const data=await response.json();
-  if(requestId!==addressRequest)return;
-  const suggestions=data.suggestions||[];
-  const box=$('addressSuggestions');
-  if(!suggestions.length){closeAddressSuggestions();return}
-  box.innerHTML=suggestions.map((item,index)=>`
-   <div class="address-suggestion" data-address-index="${index}">
-    ${escapeHtml(item.value)}
-   </div>`).join('');
-  box._suggestions=suggestions;
-  box.classList.add('open');
+  if(requestId!==(isCity?cityRequest:addressRequest))return;
+  renderSuggestionBox(isCity?'citySuggestions':'addressSuggestions',data.suggestions||[],isCity?chooseCity:chooseAddress);
  }catch(error){
-  closeAddressSuggestions();
+  if(requestId===(isCity?cityRequest:addressRequest))closeSuggestionBox(isCity?'citySuggestions':'addressSuggestions');
   console.warn('Ошибка DaData:',error);
  }
 }
+$('customerCity').addEventListener('input',()=>{
+ const value=$('customerCity').value.trim();
+ clearError('cityError');clearTimeout(cityTimer);
+ closeSuggestionBox('addressSuggestions');$('customerAddress').value='';
+ if(value.length<1){cityRequest++;closeSuggestionBox('citySuggestions');return}
+ cityTimer=setTimeout(()=>requestAddressSuggestions(value,'city'),220);
+});
 $('customerAddress').addEventListener('input',()=>{
  const value=$('customerAddress').value.trim();
- clearError('addressError');
- clearTimeout(addressTimer);
- if(value.length<3){addressRequest++;closeAddressSuggestions();return}
- addressTimer=setTimeout(()=>searchAddresses(value),350);
+ clearError('addressError');clearTimeout(addressTimer);
+ if(value.length<2||$('customerCity').value.trim().length<2){addressRequest++;closeSuggestionBox('addressSuggestions');return}
+ addressTimer=setTimeout(()=>requestAddressSuggestions(value,'address',$('customerCity').value.trim()),250);
 });
-$('addressSuggestions').addEventListener('click',e=>{
- const item=e.target.closest('[data-address-index]');
- if(!item)return;
- const suggestion=$('addressSuggestions')._suggestions?.[Number(item.dataset.addressIndex)];
- if(suggestion)chooseAddress(suggestion.value);
+['citySuggestions','addressSuggestions'].forEach(id=>{
+ $(id).addEventListener('click',e=>{
+  const item=e.target.closest('[data-suggestion-index]');if(!item)return;
+  const suggestion=$(id)._suggestions?.[Number(item.dataset.suggestionIndex)];
+  if(suggestion)$(id)._onChoose?.(suggestion.value);
+ });
 });
 document.addEventListener('click',e=>{
- if(!e.target.closest('.address-wrap'))closeAddressSuggestions();
+ if(!e.target.closest('#customerCity')&&!e.target.closest('#citySuggestions'))closeSuggestionBox('citySuggestions');
+ if(!e.target.closest('.address-wrap')||(!e.target.closest('#customerAddress')&&!e.target.closest('#addressSuggestions')))closeSuggestionBox('addressSuggestions');
 });
-
 
 /* ОТПРАВКА ЗАКАЗА */
 $('checkoutForm').addEventListener('submit', async e => {
