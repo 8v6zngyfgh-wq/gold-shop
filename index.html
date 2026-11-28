@@ -3417,6 +3417,50 @@ select:invalid,
 }
 </style>
 
+<style id="gold-shop-contrast-final-fix">
+/* Контраст первого экрана: белый текст на тёмном hero */
+.hero,.hero-content,.hero-content .eyebrow,.hero h1,.hero p{color:#fff!important}
+.hero-content .eyebrow{color:#e4e4e4!important}
+.hero p{color:#dedede!important}
+
+/* Карточки профилей/отзывов находятся на светлом фоне — весь текст тёмный */
+#trust .social-proof-card{
+ background:#f4f4f1!important;
+ color:#111!important;
+ border:1px solid #deded9!important;
+}
+#trust .social-proof-card .social-proof-mark{color:#111!important}
+#trust .social-proof-card h3{color:#111!important}
+#trust .social-proof-card p{color:#4b4b4b!important}
+#trust .social-proof-card .social-proof-secondary a{color:#333!important}
+#trust .social-proof-card .social-proof-action{
+ background:#111!important;color:#fff!important;border-color:#111!important;
+}
+#trust .social-proof-card .social-proof-action:hover{
+ background:#333!important;color:#fff!important;
+}
+
+/* Основные карточки доверия на чёрной секции — тёмные карточки и светлый текст */
+#trust .trust-card{
+ background:#151515!important;color:#f5f5f5!important;
+ border:1px solid #ffffff2b!important;
+}
+#trust .trust-card h3{color:#fff!important}
+#trust .trust-card p{color:#d0d0d0!important}
+#trust .trust-card a{color:#fff!important}
+#trust .trust-card .trust-cta-link{
+ color:#fff!important;border-color:#ffffff70!important;
+}
+
+/* Не допускаем инверсии контраста в системном режиме повышенной контрастности */
+@media(prefers-contrast:more){
+ #trust .section-head h2,#trust .section-head .policy-copy,
+ #trust .trust-card h3,#trust .trust-card p{color:#fff!important}
+ #trust .social-proof-card h3{color:#111!important}
+ #trust .social-proof-card p{color:#333!important}
+}
+</style>
+
 </head>
 
 <body>
