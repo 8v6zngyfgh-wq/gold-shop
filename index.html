@@ -2374,6 +2374,20 @@ input::placeholder, textarea::placeholder{
  }
 }
 
+
+/* More visible floating particles on product cards */
+.catalog .product-media .particle-layer{
+ opacity:.9!important;
+}
+.catalog .product-media .spark{
+ filter:none!important;
+ box-shadow:0 0 5px 1.5px rgba(30,30,30,.38),0 0 12px 2px rgba(60,60,60,.24)!important;
+}
+.catalog .product-media .spark.spark-dark{
+ background:#111!important;
+ box-shadow:0 0 5px 1.5px rgba(0,0,0,.42),0 0 13px 2px rgba(35,35,35,.28)!important;
+}
+
 </style>
 <style>
 /* GOLD SHOP — premium black editorial sections */
@@ -4158,7 +4172,7 @@ document.addEventListener('keydown',e=>{
   s.style.setProperty('--dur',(3.2+Math.random()*2.8)+'s');
   s.style.setProperty('--drift',(-32+Math.random()*64)+'px');
   s.style.setProperty('--travel',(-220-Math.random()*150)+'px');
-  const size=1.8+Math.random()*2.3;
+  const size=3.6+Math.random()*2.8;
   s.style.width=size+'px';s.style.height=size+'px';
   layer.appendChild(s);
   s.addEventListener('animationend',()=>s.remove(),{once:true});
