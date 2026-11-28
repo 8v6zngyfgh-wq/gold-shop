@@ -635,7 +635,7 @@ app.post("/api/address/suggest", rateLimit({ windowMs: 60_000, max: 45, scope: "
           count: 10,
           locations: [{ city }],
           from_bound: { value: "street" },
-          to_bound: { value: "house" }
+          to_bound: { value: "street" }
         };
     const upstream = await fetch("https://suggestions.dadata.ru/suggestions/api/4_1/rs/suggest/address", {
       method: "POST",
@@ -661,7 +661,10 @@ app.post("/api/address/suggest", rateLimit({ windowMs: 60_000, max: 45, scope: "
     res.json({
       suggestions: (Array.isArray(payload.suggestions) ? payload.suggestions : [])
         .slice(0, 10)
-        .map(item => ({ value: String(item.value || "") }))
+        .map(item => ({
+          value: String(item.value || ""),
+          city: String(item.data?.city || item.data?.settlement || item.data?.city_with_type || "").trim()
+        }))
         .filter(item => item.value)
     });
   } catch (error) {
