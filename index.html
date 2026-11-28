@@ -2914,7 +2914,7 @@ footer .footer-top a.footer-contact-link:hover{
   <div class="order-tracking-copy">
    <div class="kicker">GOLD SHOP / ОТСЛЕЖИВАНИЕ ЗАКАЗА</div>
    <h2>Твой заказ.<br><span>Под контролем.</span></h2>
-   <p>Узнай статус покупки за пару секунд. Введи номер заказа и телефон, который указывал при оформлении.</p>
+   <p>Введи номер заказа или трек-номер отправления и телефон, указанный при оформлении.</p>
   </div>
   <div class="order-tracking-form-wrap">
    <div class="order-tracking-label"><span class="order-tracking-dot"></span> ПРОВЕРКА СТАТУСА</div>
@@ -2923,8 +2923,16 @@ footer .footer-top a.footer-contact-link:hover{
     <label>Телефон<input id="lookupContact" required maxlength="100" placeholder="+7 ___ ___-__-__" autocomplete="tel"></label>
     <button class="btn" type="submit">Проверить статус <span aria-hidden="true">↗</span></button>
    </form>
-   <div class="order-tracking-hint">Номер заказа указан в сообщении после оформления покупки.</div>
+   <div class="order-tracking-hint">Можно указать полный номер заказа или трек-номер от службы доставки.</div>
    <div class="trust-result" id="orderLookupResult" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+   <div class="order-tracking-label" style="margin-top:28px">НЕ СОХРАНИЛ НОМЕР ЗАКАЗА?</div>
+   <p class="order-tracking-hint">Введи тот же телефон и Telegram username, которые указал при оформлении. Мы покажем найденные заказы.</p>
+   <form class="trust-form" id="orderRecoveryForm">
+    <label>Телефон<input id="recoverPhone" type="tel" required maxlength="30" placeholder="+7 ___ ___-__-__" autocomplete="tel"></label>
+    <label>Telegram username<input id="recoverTelegram" required maxlength="33" placeholder="@username" autocomplete="username"></label>
+    <button class="btn" type="submit">Найти мои заказы <span aria-hidden="true">↗</span></button>
+   </form>
+   <div class="trust-result" id="orderRecoveryResult" role="status" aria-live="polite" aria-atomic="true" hidden></div>
   </div>
  </div>
 </section>
@@ -3123,6 +3131,10 @@ footer .footer-top a.footer-contact-link:hover{
   <label for="customerContact">Номер телефона получателя *</label>
   <input id="customerContact" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="30" placeholder="+7 999 123-45-67">
   <div class="field-error" id="contactError"></div>
+  <label for="telegramUsername">Telegram username *</label>
+  <input id="telegramUsername" name="telegram_username" required maxlength="33" autocomplete="username" placeholder="@username" aria-describedby="telegramUsernameError">
+  <div class="field-error" id="telegramUsernameError"></div>
+  <p class="modal-note">Укажи именно username из Telegram, чтобы менеджер мог написать тебе после оформления заказа.</p>
   <label for="customerEmail">Электронная почта *</label>
   <input id="customerEmail" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com">
   <div class="field-error" id="emailError"></div>
@@ -3819,6 +3831,7 @@ $('checkoutForm').addEventListener('submit', async e => {
   const email = $('customerEmail').value.trim();
 
   clearError('nameError');
+  clearError('telegramUsernameError');
   clearError('emailError');
   clearError('deliveryMethodError');
   clearError('cityError');
@@ -3840,6 +3853,11 @@ $('checkoutForm').addEventListener('submit', async e => {
   }
 
   if (!validateContact()) {
+    valid = false;
+  }
+  const telegramUsername = $('telegramUsername').value.trim().replace(/^@/, '');
+  if (!/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(telegramUsername)) {
+    showError('telegramUsernameError', 'Укажи корректный Telegram username — от 5 до 32 символов, без пробелов.');
     valid = false;
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
@@ -3864,6 +3882,7 @@ $('checkoutForm').addEventListener('submit', async e => {
         customer_name: name,
     contact_method: 'phone',
     contact: $('customerContact').value.trim(),
+    telegram_username: telegramUsername,
     email,
     delivery_method: deliveryMethod,
     city,
@@ -3917,7 +3936,10 @@ $('checkoutForm').addEventListener('submit', async e => {
     closeCart();
     $('confirmedOrderId').textContent = result.order_id;
     $('orderConfirmation').classList.add('open');
-    toast('Заказ оформлен! Сохрани его номер.');
+    navigator.clipboard?.writeText(result.order_id).then(() => {
+      $('copyOrderId').textContent = 'Номер автоматически скопирован · скопировать ещё раз';
+    }).catch(() => {});
+    toast('Заказ оформлен! Номер заказа скопирован — сохрани его.');
 
   } catch (error) {
     console.error('Ошибка оформления заказа:', error);
@@ -4039,7 +4061,22 @@ $('orderLookupForm').addEventListener('submit', async e => {
  }catch(error){box.textContent=(error.message||'Не удалось проверить заказ.')+' Проверь интернет-соединение; если сайт или сервис недоступен, попробуй включить VPN и повторить попытку.'}
 });
 $('closeOrderConfirmation').addEventListener('click',()=>$('orderConfirmation').classList.remove('open'));
-$('copyOrderId').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('confirmedOrderId').textContent);$('copyOrderId').textContent='Скопировано'}catch{$('copyOrderId').textContent='Выдели номер вручную'}});
+$('copyOrderId').addEventListener('click',async()=>{const value=$('confirmedOrderId').textContent;try{await navigator.clipboard.writeText(value);$('copyOrderId').textContent='Скопировано'}catch{$('copyOrderId').textContent='Номер: '+value}});
+$('orderRecoveryForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const box=$('orderRecoveryResult');box.hidden=false;box.textContent='Ищем твои заказы…';
+ const phone=$('recoverPhone').value.trim(),username=$('recoverTelegram').value.trim().replace(/^@/,'');
+ if(phone.replace(/\D/g,'').length<10||phone.replace(/\D/g,'').length>15||!/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(username)){
+  box.textContent='Проверь телефон и Telegram username.';return;
+ }
+ try{
+  const response=await fetch(API_BASE+'/api/orders/recover',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({phone,telegram_username:username})});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||'Не удалось найти заказы.');
+  if(!data.orders?.length){box.textContent='Заказы с такими данными не найдены. Проверь телефон и username или напиши менеджеру @go1d_sh0p.';return}
+  box.innerHTML='<b>Найденные заказы</b>'+data.orders.map((o,i)=>'<article style="padding:14px 0;border-bottom:1px solid #ddd"><b>'+publicEsc(o.id)+'</b><br><small>'+publicEsc(o.created_at?new Date(o.created_at).toLocaleDateString('ru-RU'):'')+' · '+publicEsc(publicStatus[o.status]||o.status)+'</small>'+(o.tracking_number?'<br>Трек-номер: '+publicEsc(o.tracking_number):'')+'<br><button class="btn order-copy-small" type="button" data-recovery-copy="'+i+'">Скопировать номер заказа</button></article>').join('');
+  box.querySelectorAll('[data-recovery-copy]').forEach(button=>button.addEventListener('click',async()=>{const value=data.orders[Number(button.dataset.recoveryCopy)].id;try{await navigator.clipboard.writeText(value);button.textContent='Скопировано'}catch{button.textContent=value}}));
+ }catch(error){box.textContent=error.message||'Не удалось найти заказы. Попробуй позже.'}
+});
 async function loadPublicTrust(){
  try{
   const [shipmentsResponse,reviewsResponse]=await Promise.all([fetch(API_BASE+'/api/public/shipments'),fetch(API_BASE+'/api/public/reviews')]);
