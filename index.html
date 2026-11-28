@@ -3991,6 +3991,53 @@ select:invalid,
 .gallery-arrow{font-size:10px!important;letter-spacing:.08em!important;padding:10px 12px!important;width:auto!important}
 </style>
 
+
+<style id="gold-shop-hero-center-seam-and-baseline-fix">
+/* Remove the visible center seam in the campaign artwork and tighten the copy gap */
+main .hero{
+  position:relative!important;
+  isolation:isolate!important;
+}
+main .hero:before{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  z-index:2!important;
+  pointer-events:none!important;
+  top:0!important;bottom:0!important;
+  left:calc(50% - 1px)!important;
+  width:2px!important;
+  background:#fff!important;
+  opacity:1!important;
+  transform:none!important;
+  -webkit-text-stroke:0!important;
+  font-size:0!important;
+  color:transparent!important;
+}
+main .hero .hero-bg:before,
+main .hero .hero-bg:after{
+  content:none!important;
+  display:none!important;
+}
+main .hero .hero-bg img.hero-campaign-image{
+  object-position:center top!important;
+}
+main .hero .hero-content{
+  position:relative!important;
+  z-index:3!important;
+}
+@media(max-width:700px){
+  main .hero .hero-content{
+    padding:168px 0 18px!important;
+  }
+}
+@media(min-width:701px){
+  main .hero .hero-content{
+    padding-top:205px!important;
+  }
+}
+</style>
+
 </head>
 
 <body>
