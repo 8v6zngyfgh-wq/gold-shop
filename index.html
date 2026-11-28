@@ -560,8 +560,10 @@ footer{background:#050505;color:#f2f2f2;padding:60px 5vw 28px;border-top:1px sol
 .modal-add{width:100%;margin-top:26px}
 .modal-note{font-size:9px;color:var(--muted);line-height:1.7;margin-top:14px}
 .checkout-wrap{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;padding:18px;overflow:auto}
-.checkout-wrap.open{display:flex}
-.checkout{background:#0d0d0d;border:1px solid var(--line);width:min(560px,100%);padding:35px;position:relative}
+.checkout-wrap.open{display:flex;align-items:flex-start;justify-content:center;padding:18px;overflow-y:auto;overscroll-behavior:contain}
+.checkout{background:#0d0d0d;border:1px solid var(--line);width:min(560px,100%);max-height:calc(100dvh - 36px);overflow-y:auto;overscroll-behavior:contain;padding:35px;position:relative;margin:0 auto}
+@media(max-width:600px){.checkout-wrap{padding:10px}.checkout-wrap.open{padding:10px}.checkout{max-height:calc(100dvh - 20px);padding:22px 18px}}
+
 .checkout h2{font-size:40px;margin:0 0 8px}
 .checkout p{font-size:11px;color:var(--muted);line-height:1.7}
 .checkout label{display:block;font-size:9px;letter-spacing:.12em;text-transform:uppercase;margin:18px 0 7px}
@@ -3099,7 +3101,7 @@ footer .footer-top a.footer-contact-link:hover{
    <div class="order-tracking-label"><span class="order-tracking-dot"></span> ПРОВЕРКА СТАТУСА</div>
    <form class="trust-form" id="orderLookupForm">
     <label>Номер заказа<input id="lookupOrderId" required maxlength="36" placeholder="Вставь полный номер заказа" autocomplete="off"></label>
-    <label>Телефон<input id="lookupContact" required maxlength="100" placeholder="+7 ___ ___-__-__" autocomplete="tel"></label>
+    <label>Телефон<input id="lookupContact" type="tel" inputmode="tel" required maxlength="20" placeholder="+7 999 123-45-67" autocomplete="tel"></label>
     <button class="btn" type="submit">Проверить статус <span aria-hidden="true">↗</span></button>
    </form>
    <div class="order-tracking-hint">Можно указать полный номер заказа или трек-номер от службы доставки.</div>
@@ -3107,7 +3109,7 @@ footer .footer-top a.footer-contact-link:hover{
    <div class="order-tracking-label" style="margin-top:28px">НЕ СОХРАНИЛ НОМЕР ЗАКАЗА?</div>
    <p class="order-tracking-hint">Введи тот же телефон и Telegram username, которые указал при оформлении. Автопоиск работает для заказов, оформленных после появления этого поля; по более раннему заказу напиши менеджеру.</p>
    <form class="trust-form" id="orderRecoveryForm">
-    <label>Телефон<input id="recoverPhone" type="tel" required maxlength="30" placeholder="+7 ___ ___-__-__" autocomplete="tel"></label>
+    <label>Телефон<input id="recoverPhone" type="tel" required maxlength="20" placeholder="+7 999 123-45-67" autocomplete="tel"></label>
     <label>Telegram username<input id="recoverTelegram" required maxlength="33" placeholder="@username" autocomplete="username"></label>
     <button class="btn" type="submit">Найти мои заказы <span aria-hidden="true">↗</span></button>
    </form>
@@ -3308,7 +3310,7 @@ footer .footer-top a.footer-contact-link:hover{
   <div class="field-error" id="nameError"></div>
 
   <label for="customerContact">Номер телефона получателя *</label>
-  <input id="customerContact" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="30" placeholder="+7 999 123-45-67">
+  <input id="customerContact" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="+7 999 123-45-67">
   <div class="field-error" id="contactError"></div>
   <label for="telegramUsername">Telegram username *</label>
   <input id="telegramUsername" name="telegram_username" required maxlength="33" autocomplete="username" placeholder="@username" aria-describedby="telegramUsernameError">
@@ -3886,6 +3888,38 @@ $('checkoutModal').addEventListener('click',e=>{
  if(e.target===$('checkoutModal'))$('checkoutModal').classList.remove('open');
 });
 
+/* ЕДИНЫЙ РОССИЙСКИЙ ФОРМАТ ТЕЛЕФОНА: +7 */
+function formatRussianPhone(value){
+ let digits=String(value||'').replace(/\\D/g,'');
+ if(!digits) return '+7';
+ if(digits[0]==='8') digits='7'+digits.slice(1);
+ else if(digits[0]!=='7') digits='7'+digits;
+ digits=digits.slice(0,11);
+ const rest=digits.slice(1);
+ if(!rest) return '+7';
+ if(rest.length<=3) return '+7 '+rest;
+ if(rest.length<=6) return '+7 '+rest.slice(0,3)+' '+rest.slice(3);
+ if(rest.length<=8) return '+7 '+rest.slice(0,3)+' '+rest.slice(3,6)+'-'+rest.slice(6);
+ return '+7 '+rest.slice(0,3)+' '+rest.slice(3,6)+'-'+rest.slice(6,8)+'-'+rest.slice(8,10);
+}
+function phoneDigitsForApi(value){
+ const digits=String(value||'').replace(/\\D/g,'');
+ return digits.length===11&&digits.startsWith('7')?digits.slice(1):digits;
+}
+const russianPhoneFields=['customerContact','lookupContact','recoverPhone'].map(id=>$(id)).filter(Boolean);
+russianPhoneFields.forEach(input=>{
+ input.type='tel';
+ input.inputMode='tel';
+ input.value=formatRussianPhone(input.value);
+ input.addEventListener('focus',()=>{if(!input.value.trim())input.value='+7';input.setSelectionRange(input.value.length,input.value.length)});
+ input.addEventListener('input',()=>{
+  const formatted=formatRussianPhone(input.value);
+  input.value=formatted;
+  input.setSelectionRange(formatted.length,formatted.length);
+ });
+ input.addEventListener('blur',()=>{if(!input.value.trim())input.value='+7'});
+});
+
 /* ВЫБОР СПОСОБА СВЯЗИ */
 function setContactType(type){ contactType='phone'; }
 
@@ -4074,7 +4108,7 @@ $('checkoutForm').addEventListener('submit', async e => {
   const payload = {
         customer_name: name,
     contact_method: 'phone',
-    contact: $('customerContact').value.trim(),
+    contact: phoneDigitsForApi($('customerContact').value),
     telegram_username: telegramUsername,
     email,
     delivery_method: deliveryMethod,
@@ -4241,7 +4275,7 @@ const publicStatus = {new:'Принят',confirmed:'Подтверждён',ship
 $('orderLookupForm').addEventListener('submit', async e => {
  e.preventDefault();
  const box=$('orderLookupResult');box.hidden=false;box.textContent='Проверяем заказ…';
- const id=$('lookupOrderId').value.trim(),contact=$('lookupContact').value.trim();
+ const id=$('lookupOrderId').value.trim(),contact=phoneDigitsForApi($('lookupContact').value);
  try{
   const response=await fetch(API_BASE+'/api/orders/'+encodeURIComponent(id)+'?contact='+encodeURIComponent(contact));
   const data=await response.json();if(!response.ok)throw new Error(data.error||'Заказ не найден.');
@@ -4260,7 +4294,7 @@ $('copyOrderId').addEventListener('click',async()=>{const value=$('confirmedOrde
 $('orderRecoveryForm').addEventListener('submit',async e=>{
  e.preventDefault();
  const box=$('orderRecoveryResult');box.hidden=false;box.textContent='Ищем твои заказы…';
- const phone=$('recoverPhone').value.trim(),username=$('recoverTelegram').value.trim().replace(/^@/,'');
+ const phone=phoneDigitsForApi($('recoverPhone').value),username=$('recoverTelegram').value.trim().replace(/^@/,'');
  if(phone.replace(/\D/g,'').length<10||phone.replace(/\D/g,'').length>15||!/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(username)){
   box.textContent='Проверь телефон и Telegram username.';return;
  }
