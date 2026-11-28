@@ -3308,27 +3308,32 @@ header{
 
 <style id="gold-shop-contrast-audit-fixes">
 /* Контраст секций: светлые страницы — тёмный текст, тёмные карточки — светлый текст */
+/* Trust and delivery are intentionally dark sections: keep light copy on dark surfaces */
 #trust,
-#delivery-terms,
-#help{
- background:#fff!important;
- color:#111!important;
+#delivery-terms{
+ background:#050505!important;
+ color:#f2f2f2!important;
 }
+#trust:before,
+#delivery-terms:before{display:block!important}
 #trust .section-head h2,
-#delivery-terms .section-head h2,
-#help .section-head h2{
- color:#111!important;
+#delivery-terms .section-head h2{
+ color:#fff!important;
 }
 #trust .section-head .policy-copy,
 #delivery-terms .section-head .policy-copy,
 #delivery-terms>.policy-copy{
- color:#555!important;
+ color:#d0d0d0!important;
 }
 #trust .section-head .kicker,
-#delivery-terms .section-head .kicker,
-#help .section-head .kicker{
- color:#666!important;
+#delivery-terms .section-head .kicker{color:#aaa!important}
+/* FAQ stays light, so its text is dark */
+#help{
+ background:#fff!important;
+ color:#111!important;
 }
+#help .section-head h2{color:#111!important}
+#help .section-head .kicker{color:#666!important}
 /* Контент карточек остаётся светлым на тёмных поверхностях */
 #trust .trust-card,
 #trust .trust-list,
