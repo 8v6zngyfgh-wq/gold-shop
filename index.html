@@ -2870,6 +2870,39 @@ footer .footer-top a.footer-contact-link:hover{
 .telegram-mini-app #help .faq-item p{color:#555!important}
 .telegram-mini-app footer .footer-top a.text-link{min-height:44px}
 
+
+/* GOLD SHOP — desktop hover: replace the first product photo, never stack images */
+@media (hover: hover) and (pointer: fine) {
+ .catalog .product-media .front-image {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transition: opacity 0s linear !important;
+ }
+ .catalog .product-media .back-image {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transition: opacity .22s ease !important;
+ }
+ .catalog .product-card:hover .product-media .front-image {
+  opacity: 0 !important;
+  visibility: hidden !important;
+ }
+ .catalog .product-card:hover .product-media .back-image {
+  opacity: 1 !important;
+  visibility: visible !important;
+ }
+}
+/* Touch devices keep the first image; hover swapping is desktop-only */
+@media (hover: none), (pointer: coarse) {
+ .catalog .product-media .front-image {
+  opacity: 1 !important;
+  visibility: visible !important;
+ }
+ .catalog .product-media .back-image {
+  opacity: 0 !important;
+  visibility: hidden !important;
+ }
+}
 </style><link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 
@@ -3492,7 +3525,7 @@ function renderProducts(){
    <div class="product-media">
     <img class="front-image" src="${escapeAttr(p.images[0])}" alt="${escapeAttr(p.name)} — фото 1" loading="lazy">
     <div class="particle-layer" aria-hidden="true"></div>
-    <img class="back-image" src="${escapeAttr(p.images[1]||p.images[0])}" alt="${escapeAttr(p.name)} — фото 2" loading="lazy">
+    ${p.images[1]&&p.images[1]!==p.images[0]?`<img class="back-image" src="${escapeAttr(p.images[1])}" alt="${escapeAttr(p.name)} — фото 2" loading="lazy">`:''}
     ${p.tag&&p.tag!=='GOLD SHOP'?'<span class="product-tag">'+escapeHtml(p.tag)+'</span>':''}
     ${p.oldPrice>p.price?'<span class="product-sale-badge">СКИДКА · −'+discountPercent(p)+'%</span>':''}
     <button class="favorite ${favorites.has(p.id)?'active':''}" data-favorite="${escapeAttr(p.id)}" aria-label="${favorites.has(p.id)?'Убрать из избранного':'Добавить в избранное'}"><span class="favorite-glyph" aria-hidden="true">${favorites.has(p.id)?'♥':'♡'}</span></button>
