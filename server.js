@@ -633,8 +633,8 @@ app.post("/api/address/suggest", rateLimit({ windowMs: 60_000, max: 45, scope: "
       : {
           query,
           count: 10,
-          locations: [{ city }],
-          from_bound: { value: "street" },
+          locations: [{ city, ...(typeof req.body?.street === "string" && req.body.street.trim() ? { street: req.body.street.trim().slice(0, 120) } : {}) }],
+          from_bound: { value: typeof req.body?.street === "string" && req.body.street.trim() ? "house" : "street" },
           to_bound: { value: "house" }
         };
     const upstream = await fetch("https://suggestions.dadata.ru/suggestions/api/4_1/rs/suggest/address", {
@@ -663,7 +663,8 @@ app.post("/api/address/suggest", rateLimit({ windowMs: 60_000, max: 45, scope: "
         .slice(0, 10)
         .map(item => ({
           value: String(item.value || ""),
-          city: String(item.data?.city || item.data?.settlement || item.data?.city_with_type || "").trim()
+          city: String(item.data?.city_with_type || item.data?.city || item.data?.settlement_with_type || item.data?.settlement || "").trim(),
+          street: String(item.data?.street_with_type || item.data?.street || "").trim()
         }))
         .filter(item => item.value)
     });
