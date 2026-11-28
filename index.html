@@ -3880,6 +3880,74 @@ select:invalid,
 @media(prefers-reduced-motion:reduce){.hero *{animation:none!important;transition:none!important}}
 </style>
 
+
+<style id="gold-shop-hero-final-position">
+/* Corrected composition: move the campaign photo up and the text block down */
+.hero{
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:16/6.1!important;
+  max-height:540px!important;
+  display:block!important;
+  overflow:hidden!important;
+  background:#fff!important;
+}
+.hero .hero-bg{
+  background-position:center 42%!important;
+  background-size:100% auto!important;
+}
+.hero .hero-content{
+  position:relative!important;
+  width:min(820px,86%)!important;
+  max-width:820px!important;
+  margin:0 auto!important;
+  padding:clamp(72px,8vw,112px) 0 0!important;
+  text-align:center!important;
+}
+.hero .hero-content .eyebrow{justify-content:center!important;margin:0 auto!important}
+.hero h1{
+  max-width:900px!important;
+  margin:18px auto 13px!important;
+  font-size:clamp(48px,7vw,92px)!important;
+  line-height:.9!important;
+}
+.hero .hero-content p{margin:0 auto!important;max-width:440px!important;font-size:12px!important;line-height:1.75!important}
+.hero .btn.light{margin-top:18px!important;min-height:48px!important}
+@media(max-width:700px){
+  .hero{
+    aspect-ratio:auto!important;
+    height:480px!important;
+    min-height:480px!important;
+    max-height:480px!important;
+  }
+  .hero .hero-bg{
+    background-size:auto 56%!important;
+    background-position:center 30%!important;
+  }
+  .hero .hero-content{
+    width:92%!important;
+    max-width:560px!important;
+    padding:138px 0 0!important;
+    text-align:center!important;
+  }
+  .hero .hero-content .eyebrow{font-size:8px!important;letter-spacing:.18em!important}
+  .hero h1{
+    max-width:100%!important;
+    margin:17px auto 12px!important;
+    font-size:clamp(43px,11.8vw,60px)!important;
+    line-height:.92!important;
+    letter-spacing:-.055em!important;
+  }
+  .hero .hero-content p{
+    max-width:330px!important;
+    padding:0 8px!important;
+    font-size:11px!important;
+    line-height:1.65!important;
+  }
+  .hero .btn.light{margin-top:16px!important;min-height:46px!important;padding:0 18px!important}
+}
+</style>
+
 </head>
 
 <body>
