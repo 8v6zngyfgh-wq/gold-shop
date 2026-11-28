@@ -635,7 +635,7 @@ app.post("/api/address/suggest", rateLimit({ windowMs: 60_000, max: 45, scope: "
           count: 10,
           locations: [{ city }],
           from_bound: { value: "street" },
-          to_bound: { value: "street" }
+          to_bound: { value: "house" }
         };
     const upstream = await fetch("https://suggestions.dadata.ru/suggestions/api/4_1/rs/suggest/address", {
       method: "POST",
