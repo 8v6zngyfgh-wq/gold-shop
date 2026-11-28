@@ -2926,7 +2926,7 @@ footer .footer-top a.footer-contact-link:hover{
    <div class="order-tracking-hint">Можно указать полный номер заказа или трек-номер от службы доставки.</div>
    <div class="trust-result" id="orderLookupResult" role="status" aria-live="polite" aria-atomic="true" hidden></div>
    <div class="order-tracking-label" style="margin-top:28px">НЕ СОХРАНИЛ НОМЕР ЗАКАЗА?</div>
-   <p class="order-tracking-hint">Введи тот же телефон и Telegram username, которые указал при оформлении. Мы покажем найденные заказы.</p>
+   <p class="order-tracking-hint">Введи тот же телефон и Telegram username, которые указал при оформлении. Автопоиск работает для заказов, оформленных после появления этого поля; по более раннему заказу напиши менеджеру.</p>
    <form class="trust-form" id="orderRecoveryForm">
     <label>Телефон<input id="recoverPhone" type="tel" required maxlength="30" placeholder="+7 ___ ___-__-__" autocomplete="tel"></label>
     <label>Telegram username<input id="recoverTelegram" required maxlength="33" placeholder="@username" autocomplete="username"></label>
@@ -3936,10 +3936,12 @@ $('checkoutForm').addEventListener('submit', async e => {
     closeCart();
     $('confirmedOrderId').textContent = result.order_id;
     $('orderConfirmation').classList.add('open');
-    navigator.clipboard?.writeText(result.order_id).then(() => {
-      $('copyOrderId').textContent = 'Номер автоматически скопирован · скопировать ещё раз';
-    }).catch(() => {});
-    toast('Заказ оформлен! Номер заказа скопирован — сохрани его.');
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(result.order_id).then(() => {
+        $('copyOrderId').textContent = 'Номер скопирован · скопировать ещё раз';
+      }).catch(() => {});
+    }
+    toast('Заказ оформлен! Номер показан ниже — нажми «Скопировать номер».');
 
   } catch (error) {
     console.error('Ошибка оформления заказа:', error);
