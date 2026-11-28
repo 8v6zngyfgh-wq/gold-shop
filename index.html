@@ -3549,6 +3549,163 @@ select:invalid,
 .hero p{color:rgba(255,255,255,.84)!important}
 @media(max-width:700px){.hero-bg,.hero .hero-bg{background:#111!important;background-image:linear-gradient(115deg,#090909,#191919 52%,#080808)!important;background-position:center!important}}
 </style>
+
+<style id="gold-shop-gothic-editorial-v1">
+/* GOLD SHOP — monochrome gothic editorial direction */
+:root{
+ --paper:#050505;--paper2:#0b0b0b;--panel:#111;--ink:#f3f3f3;
+ --muted:#a4a4a4;--line:rgba(255,255,255,.2);--white:#fff;--black:#050505;
+ --serif:Georgia,"Times New Roman",serif;--sans:Arial,Helvetica,sans-serif;
+}
+html{background:#050505}
+body{background:#050505;color:#f4f4f4}
+::selection{background:#eee;color:#080808}
+.announcement{background:#e9e9e9;color:#080808;font-weight:700;letter-spacing:.22em}
+header{background:rgba(5,5,5,.94);border-bottom:1px solid rgba(255,255,255,.22)}
+.nav{height:82px}
+.logo{font-family:Arial,Helvetica,sans-serif!important;font-weight:900!important;letter-spacing:.13em!important}
+.nav a,.nav button{color:#eee}
+.nav a:hover,.nav button:hover{color:#aaa}
+.gothic-hero{
+ min-height:min(850px,84vw);height:min(850px,calc(100svh - 82px));
+ background:#050505;display:block;isolation:isolate;border-bottom:1px solid #444;
+}
+.gothic-hero .hero-bg{
+ background:
+  radial-gradient(ellipse at 50% 43%,rgba(255,255,255,.15),transparent 27%),
+  radial-gradient(ellipse at 50% 110%,rgba(255,255,255,.13),transparent 45%),
+  repeating-linear-gradient(118deg,transparent 0 52px,rgba(255,255,255,.018) 53px 54px),
+  linear-gradient(180deg,#080808 0%,#171717 48%,#030303 100%)!important;
+}
+.gothic-hero:after{
+ content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+ background:linear-gradient(90deg,rgba(0,0,0,.68),transparent 68%),linear-gradient(0deg,#050505 0%,transparent 34%);
+}
+.gothic-hero-top,.gothic-hero-bottom{
+ position:absolute;z-index:3;left:4.5vw;right:4.5vw;display:flex;align-items:center;justify-content:space-between;
+ color:#f1f1f1;font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase
+}
+.gothic-hero-top{top:30px}
+.gothic-cross{font:36px Georgia,serif;color:#ddd;line-height:1}
+.gothic-hero-bottom{bottom:26px;color:#aaa;font-size:8px;letter-spacing:.18em}
+.gothic-hero-word{
+ position:absolute;z-index:1;right:3vw;top:15%;font-size:clamp(150px,27vw,390px);
+ line-height:.8;font-weight:900;letter-spacing:-.105em;color:rgba(255,255,255,.055);
+ writing-mode:vertical-rl;pointer-events:none;user-select:none
+}
+.gothic-hero .hero-content{
+ position:absolute;z-index:2;left:8vw;bottom:13%;max-width:780px;padding:0;color:#fff
+}
+.gothic-hero .eyebrow{font-size:10px;letter-spacing:.28em;color:#c7c7c7}
+.gothic-hero h1{
+ margin:24px 0 22px;font-family:Arial,Helvetica,sans-serif;font-size:clamp(76px,13vw,190px);
+ font-weight:900;line-height:.76;letter-spacing:-.09em;text-transform:uppercase;color:#f5f5f5
+}
+.gothic-hero h1 span{display:inline-block}
+.gothic-hero h1 .hero-title-outline{
+ color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.8);text-stroke:1px rgba(255,255,255,.8)
+}
+.gothic-hero p{max-width:340px;color:#d0d0d0;font-size:12px;line-height:1.8;letter-spacing:.04em}
+.gothic-hero .btn{margin-top:14px;min-width:230px;background:#f4f4f4;color:#080808;border-color:#f4f4f4;font-weight:700}
+.gothic-hero .btn:hover{background:transparent;color:#fff}
+.section{background:#050505}
+.section-head{border-bottom:1px solid var(--line);padding-bottom:20px}
+.kicker,.eyebrow{color:#bdbdbd}
+h2,.section-head h2,.catalog-intro h2{
+ font-family:Arial,Helvetica,sans-serif;font-weight:800;letter-spacing:-.055em;text-transform:uppercase
+}
+.text-link{border-color:#aaa}
+.promo,.promo-visual{background-color:#101010}
+.promo{border:1px solid rgba(255,255,255,.2)}
+.promo-copy h3{font-family:Arial,Helvetica,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.04em}
+.catalog{background:#070707}
+.catalog-intro{border-bottom:1px solid var(--line);padding-bottom:24px}
+.catalog-intro h2{font-size:clamp(36px,6vw,76px)}
+.catalog-intro h2 span{color:#888}
+.catalog-search{background:#101010;border:1px solid #555}
+.catalog-search input{color:#fff}
+.catalog-search input::placeholder{color:#aaa}
+.filter{border-color:#555;color:#ddd;background:#090909}
+.filter.active,.filter:hover{background:#f2f2f2;color:#050505;border-color:#f2f2f2}
+.sort-select{background:#080808;color:#eee;border-color:#777}
+.product-grid{gap:42px 16px}
+.product-card{background:transparent}
+.product-media{background:#111;border:1px solid rgba(255,255,255,.15)}
+.product-media:after{background:linear-gradient(180deg,rgba(0,0,0,.08),transparent 25%,transparent 72%,rgba(0,0,0,.22))}
+.product-tag{background:#eee;color:#080808;font-weight:700}
+.favorite{background:rgba(0,0,0,.86);border-color:#ddd;color:#fff}
+.favorite.active{background:#eee;color:#080808;border-color:#eee}
+.quick-add{background:#eee;color:#080808;font-weight:700}
+.quick-add:hover{background:#cfcfcf}
+.product-name{font-family:Arial,Helvetica,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:-.025em}
+.product-meta{color:#aaa}
+.price{color:#f5f5f5;font-weight:700}
+.recently-viewed{border-color:#555}
+.editorial,.puffer-editorial,.order-tracking-section,.trust-section,.policy-section{
+ background:#080808!important;color:#f4f4f4!important
+}
+.editorial,.puffer-editorial{border-top:1px solid #333;border-bottom:1px solid #333}
+.editorial h2,.puffer-editorial h2,.order-tracking-section h2{color:#f5f5f5}
+.editorial p,.puffer-editorial p,.order-tracking-section p{color:#c4c4c4}
+.order-tracking-inner,.trust-grid,.policy-grid{border-color:#555}
+.order-tracking-form-wrap,.trust-card,.policy-card,.faq-item{
+ background:#101010!important;color:#f4f4f4!important;border:1px solid #555!important
+}
+.order-tracking-label,.order-tracking-hint,.policy-copy,.trust-card p{color:#bbb!important}
+.trust-form label{color:#eee!important}
+.trust-form input,.trust-form textarea,.trust-form select,
+input,textarea,select{
+ color:#f5f5f5
+}
+.trust-form input,.trust-form textarea,.trust-form select{
+ background:#080808!important;border:1px solid #666!important
+}
+.trust-form input::placeholder,.trust-form textarea::placeholder{color:#999!important}
+.btn{background:#eee;color:#080808;border-color:#eee;font-weight:700}
+.btn:hover{background:transparent;color:#fff;border-color:#fff}
+.btn.outline{background:transparent;color:#fff}
+.btn.outline:hover{background:#fff;color:#080808}
+.gold-footer{background:#020202!important;color:#eee!important;border-top:1px solid #555}
+.gold-footer a,.gold-footer p{color:#ccc}
+.gold-footer a:hover{color:#fff}
+.gold-footer-heading,.gold-footer-edition,.gold-footer-bottom{color:#aaa}
+.drawer,.cart-drawer,.modal-wrap .product-modal,.checkout-modal{
+ background:#090909;color:#f4f4f4
+}
+.drawer-head,.cart-bottom{border-color:#555}
+.drawer input,.drawer select,.drawer textarea,
+.checkout-modal input,.checkout-modal select,.checkout-modal textarea{
+ background:#111!important;color:#fff!important;border-color:#666!important
+}
+.drawer input::placeholder,.checkout-modal input::placeholder{color:#999!important}
+.close,.icon-btn{color:inherit}
+.order-status-pill,.order-status-step{color:#eee}
+.order-info-cell,.order-items,.trust-result{background:#111;color:#eee;border-color:#555}
+a{transition:color .2s ease}
+:focus-visible{outline:2px solid #fff!important;outline-offset:3px}
+@media(max-width:700px){
+ .gothic-hero{height:calc(100svh - 58px);min-height:640px;max-height:820px}
+ .gothic-hero-top{top:20px;left:18px;right:18px;font-size:8px}
+ .gothic-cross{font-size:28px}
+ .gothic-hero-bottom{left:18px;right:18px;bottom:18px;font-size:7px;letter-spacing:.1em;gap:8px}
+ .gothic-hero-bottom span:nth-child(2){display:none}
+ .gothic-hero .hero-content{left:7vw;right:7vw;bottom:13%;max-width:none}
+ .gothic-hero h1{font-size:clamp(72px,18vw,128px);margin:22px 0}
+ .gothic-hero p{font-size:11px;max-width:270px}
+ .gothic-hero-word{font-size:44vw;right:-5vw;top:19%;opacity:.85}
+ .section{padding:64px 5vw}
+ .product-grid{gap:30px 10px}
+ .product-media{border-color:rgba(255,255,255,.12)}
+ .product-name{font-size:14px}
+ .product-meta{font-size:8px}
+ .catalog-intro h2{font-size:clamp(32px,10vw,52px)}
+ .section-head{align-items:flex-start}
+ .gold-footer-inner{gap:32px}
+}
+@media(prefers-reduced-motion:reduce){
+ .gothic-hero *,.product-card,.product-media img{transition:none!important;animation:none!important}
+}
+</style>
 </head>
 
 <body>
@@ -3581,15 +3738,17 @@ select:invalid,
 </div>
 
 <main>
-<section class="hero">
- <div class="hero-bg"></div><div class="particle-layer" id="heroParticles"></div>
+<section class="hero gothic-hero" aria-label="GOLD SHOP — новая коллекция">
+ <div class="hero-bg"></div>
+ <div class="gothic-hero-top"><span>FALLEN</span><span class="gothic-cross">✧</span><span>ANGEL</span></div>
+ <div class="gothic-hero-word" aria-hidden="true">GOLD</div>
  <div class="hero-content">
-  <div class="eyebrow">GOLD SHOP · СОВРЕМЕННЫЙ СТИЛЬ</div>
-  <h1>Твой стиль.<br>Твои правила.</h1>
-  <p>Выбирай вещи, которые говорят за тебя. Современный streetwear, внимание к деталям и собственный стиль.</p>
-  <a class="btn light" href="#catalog">Смотреть коллекцию <span>↗</span></a>
+  <div class="eyebrow">GOLD SHOP · EST. IN STYLE</div>
+  <h1><span>OWN</span><br><span class="hero-title-outline">YOUR</span><br><span>STYLE.</span></h1>
+  <p>Не следуй за толпой. Выбирай вещи, которые отражают тебя.</p>
+  <a class="btn light" href="#catalog">ОТКРЫТЬ КОЛЛЕКЦИЮ <span>↗</span></a>
  </div>
-
+ <div class="gothic-hero-bottom"><span>NEW COLLECTION</span><span>BLACK / WHITE / ATTITUDE</span><span>GOLD SHOP — RUSSIA</span></div>
 </section>
 
 <section class="section order-tracking-section" id="order-tracking">
