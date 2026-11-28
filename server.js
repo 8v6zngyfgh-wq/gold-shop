@@ -649,8 +649,13 @@ app.post("/api/address/suggest", rateLimit({ windowMs: 60_000, max: 45, scope: "
     });
     const payload = await upstream.json().catch(() => ({}));
     if (!upstream.ok) {
-      console.error("DaData upstream error:", upstream.status);
-      return res.status(502).json({ error: "Подсказки временно недоступны. Введи данные вручную." });
+      console.error("DaData upstream error:", upstream.status, JSON.stringify(payload).slice(0, 500));
+      const message = upstream.status === 401 || upstream.status === 403
+        ? "Сервис подсказок не авторизован. Нужно проверить API-ключ DaData и включённый доступ к подсказкам в аккаунте."
+        : upstream.status === 429
+          ? "Превышен лимит запросов DaData. Попробуй немного позже."
+          : "Подсказки временно недоступны. Попробуй позже или введи адрес вручную.";
+      return res.status(502).json({ error: message });
     }
     res.set("Cache-Control", "no-store");
     res.json({
