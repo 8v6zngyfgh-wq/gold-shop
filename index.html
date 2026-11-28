@@ -3517,6 +3517,23 @@ select:invalid,
 }
 @media(prefers-reduced-motion:reduce){.hero,.hero *{scroll-behavior:auto!important;transition:none!important}}
 </style>
+
+<style id="gold-shop-hero-no-photo">
+/* Убираем фотографию с первого экрана на сайте и в Telegram Mini App */
+.hero{background:#171717!important;color:#fff!important}
+.hero-bg{
+  background-image:
+    radial-gradient(ellipse at 78% 38%,rgba(255,255,255,.09),transparent 42%),
+    linear-gradient(115deg,#090909 5%,#191919 52%,#080808 100%)!important;
+  background-color:#111!important;
+  background-position:center!important;
+  background-size:cover!important;
+}
+.hero:after{background:linear-gradient(0deg,rgba(0,0,0,.42),transparent 62%)!important}
+.hero-content,.hero .eyebrow,.hero h1,.hero p{color:#fff!important}
+.hero p{color:rgba(255,255,255,.84)!important}
+</style>
+
 </head>
 
 <body>
