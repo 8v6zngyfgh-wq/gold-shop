@@ -3305,6 +3305,70 @@ header{
  .puffer-editorial-card img,.product-card,.social-proof-card,.trust-card{transition:none!important}
 }
 </style>
+
+<style id="gold-shop-contrast-audit-fixes">
+/* Контраст секций: светлые страницы — тёмный текст, тёмные карточки — светлый текст */
+#trust,
+#delivery-terms,
+#help{
+ background:#fff!important;
+ color:#111!important;
+}
+#trust .section-head h2,
+#delivery-terms .section-head h2,
+#help .section-head h2{
+ color:#111!important;
+}
+#trust .section-head .policy-copy,
+#delivery-terms .section-head .policy-copy,
+#delivery-terms>.policy-copy{
+ color:#555!important;
+}
+#trust .section-head .kicker,
+#delivery-terms .section-head .kicker,
+#help .section-head .kicker{
+ color:#666!important;
+}
+/* Контент карточек остаётся светлым на тёмных поверхностях */
+#trust .trust-card,
+#trust .trust-list,
+#trust .trust-list article,
+#delivery-terms .trust-card{
+ color:#f2f2f2!important;
+}
+#trust .trust-card h3,
+#trust .trust-card p,
+#trust .trust-list article b,
+#trust .trust-list article p,
+#delivery-terms .trust-card h3,
+#delivery-terms .trust-card p{
+ color:#f2f2f2!important;
+}
+#trust .trust-card p,
+#trust .trust-list article p,
+#delivery-terms .trust-card p{
+ color:#d6d6d6!important;
+}
+#help .faq-item,
+#help .faq-item summary,
+#help .faq-item p{
+ color:#222!important;
+}
+#help .faq-item p{color:#555!important}
+#help .faq-item summary:after{color:#444!important}
+@media(prefers-contrast:more){
+ #trust .section-head h2,
+ #delivery-terms .section-head h2,
+ #help .section-head h2,
+ #trust .section-head .policy-copy,
+ #delivery-terms .section-head .policy-copy,
+ #delivery-terms>.policy-copy{color:#111!important}
+ #trust .trust-card p,
+ #trust .trust-list article p,
+ #delivery-terms .trust-card p{color:#eee!important}
+}
+</style>
+
 </head>
 
 <body>
