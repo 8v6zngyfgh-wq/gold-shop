@@ -575,9 +575,34 @@ footer{background:#050505;color:#f2f2f2;padding:60px 5vw 28px;border-top:1px sol
 .delivery-warning-mark{font:700 42px/1 Arial,sans-serif;color:#f59e0b;text-align:center}
 .delivery-warning strong{display:block;font-size:13px;letter-spacing:.08em;margin:0 0 7px;color:#ffc46b}
 .delivery-warning p{margin:0;color:#eee;font-size:13px;line-height:1.7}
-.delivery-warning .delivery-return-line{display:flex;flex-direction:column;gap:2px;margin:7px 0 0;color:#f2f2f2;font-size:13px;line-height:1.6}.delivery-warning .delivery-return-followup{margin:0!important;padding:0!important}
-.delivery-warning .delivery-return-line strong{display:block;margin:0;color:#f0a34a;font-size:12px;font-weight:700;letter-spacing:.055em;line-height:1.45}
-.delivery-warning .delivery-return-line span{color:#f2f2f2;font-size:13px;line-height:1.65}
+/* Возвратные 50%: пояснение сразу под выделенной фразой, без flex-gap и лишних отступов */
+.delivery-warning p.delivery-return-line{
+ display:block!important;
+ margin:7px 0 0!important;
+ padding:0!important;
+ font-size:13px!important;
+ line-height:1.55!important;
+}
+.delivery-warning p.delivery-return-line strong{
+ display:block!important;
+ margin:0!important;
+ padding:0!important;
+ font-size:12px!important;
+ line-height:1.45!important;
+}
+.delivery-warning p.delivery-return-line span{
+ display:block!important;
+ margin:0!important;
+ padding:0!important;
+ font-size:13px!important;
+ line-height:1.55!important;
+}
+.delivery-warning p.delivery-return-followup{
+ display:block!important;
+ margin:0!important;
+ padding:0!important;
+ line-height:1.55!important;
+}
 .checkout .delivery-warning{margin:18px 0 20px}
 @media(max-width:520px){.delivery-warning{grid-template-columns:34px 1fr;padding:13px;gap:9px}.delivery-warning-mark{font-size:36px}}
 .contact-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
