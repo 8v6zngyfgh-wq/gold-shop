@@ -3927,6 +3927,43 @@ main > .hero .hero-content .btn.light{
 }
 </style>
 
+
+<style id="gold-shop-hero-ultra-soft-image-fade">
+/* Blend the photograph itself into the white page; Safari needs the prefixed mask */
+main > .hero > .hero-bg:after{
+  content:none!important;
+  display:none!important;
+}
+main > .hero > .hero-bg img.hero-campaign-image{
+  -webkit-mask-image:linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 46%,
+    rgba(0,0,0,.97) 55%,
+    rgba(0,0,0,.88) 65%,
+    rgba(0,0,0,.68) 75%,
+    rgba(0,0,0,.38) 86%,
+    rgba(0,0,0,.14) 95%,
+    transparent 100%
+  )!important;
+  mask-image:linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 46%,
+    rgba(0,0,0,.97) 55%,
+    rgba(0,0,0,.88) 65%,
+    rgba(0,0,0,.68) 75%,
+    rgba(0,0,0,.38) 86%,
+    rgba(0,0,0,.14) 95%,
+    transparent 100%
+  )!important;
+  -webkit-mask-size:100% 100%!important;
+  mask-size:100% 100%!important;
+  -webkit-mask-repeat:no-repeat!important;
+  mask-repeat:no-repeat!important;
+}
+</style>
+
 </head>
 
 <body>
