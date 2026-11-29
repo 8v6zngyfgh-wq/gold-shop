@@ -5536,7 +5536,17 @@ document.querySelectorAll('a.footer-contact-link').forEach(link=>{
   if(target==='catalog')goToCatalog();
   if(target==='favorites'){showFavorites();setActiveTab('favorites');}
   if(target==='cart'){openCart();setActiveTab('cart');}
-  if(target==='orders'){setActiveTab('orders');$('order-tracking').scrollIntoView({behavior:'smooth',block:'start'});}
+  if(target==='orders'){
+   const cartWasOpen=$('cartDrawer')?.classList.contains('open');
+   if(cartWasOpen)closeCart();
+   setActiveTab('orders');
+   const goToOrders=()=>{
+    const section=$('order-tracking');
+    if(section)section.scrollIntoView({behavior:cartWasOpen?'auto':'smooth',block:'start'});
+   };
+   if(cartWasOpen)setTimeout(goToOrders,480);
+   else goToOrders();
+  }
  }));
  $('tgHeaderCart')?.addEventListener('click',()=>{openCart();setActiveTab('cart');});
  const syncAppCounts=()=>{
