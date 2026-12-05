@@ -5460,7 +5460,7 @@ $('orderLookupForm').addEventListener('submit', async e => {
  const box=$('orderLookupResult');box.hidden=false;box.textContent='Проверяем заказ…';
  const id=$('lookupOrderId').value.trim(),contact=phoneDigitsForApi($('lookupContact').value);
  try{
-  const response=await fetch(API_BASE+'/api/orders/'+encodeURIComponent(id)+'?contact='+encodeURIComponent(contact));
+  const response=await fetch(API_BASE+'/api/orders/'+encodeURIComponent(id)+'/lookup',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({contact})});
   const data=await response.json();if(!response.ok)throw new Error(data.error||'Заказ не найден.');
   const o=data.order;
   const steps=[['new','Принят'],['confirmed','Подтверждён'],['shipped','Отправлен'],['completed','Завершён']];
