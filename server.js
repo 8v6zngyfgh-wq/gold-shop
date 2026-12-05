@@ -1091,10 +1091,10 @@ app.get("/api/public/reviews", rateLimit({ windowMs: 60_000, max: 30, scope: "pu
   }
 });
 
-app.get("/api/orders/:id", rateLimit({ windowMs: 10 * 60_000, max: 15, scope: "order-lookup" }), async (req, res) => {
+app.post("/api/orders/:id/lookup", rateLimit({ windowMs: 10 * 60_000, max: 15, scope: "order-lookup" }), async (req, res) => {
   res.set("Cache-Control", "no-store");
   const orderId = String(req.params.id || "").trim();
-  const contact = String(req.query.contact || "").trim();
+  const contact = String(req.body?.contact || "").trim();
   if (!orderId || orderId.length > 100 || contact.length < 5 || contact.length > 100) {
     return res.status(400).json({ error: "Укажи номер заказа или трек-номер и телефон, который использовался при оформлении." });
   }
@@ -1177,8 +1177,8 @@ app.patch("/api/admin/orders/:id/tracking", requireMiniAppAdmin, async (req, res
 
 app.post("/api/admin/reviews", rateLimit({ windowMs: 60_000, max: 10, scope: "admin-reviews" }), requireMiniAppAdmin, async (req, res) => {
   const orderId = String(req.body?.order_id || "");
-  const displayName = String(req.body?.display_name || "").trim();
-  const reviewText = String(req.body?.review_text || "").trim();
+  const displayName = String(req.body?.display_name || "").replace(/[\u0000-\u001F\u007F-\u009F]/g, " ").replace(/\s+/g, " ").trim().slice(0, 60);
+  const reviewText = String(req.body?.review_text || "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]/g, "").trim().slice(0, 1200);
   const photoUrls = Array.isArray(req.body?.photo_urls) ? req.body.photo_urls : [];
   const consent = req.body?.publication_consent === true;
   if (!UUID_PATTERN.test(orderId) || displayName.length < 2 || displayName.length > 60 ||
@@ -1218,16 +1218,21 @@ app.post("/api/orders", rateLimit({ windowMs: 10 * 60_000, max: 10, scope: "crea
   try {
     const body = req.body || {};
 
-    const customerName = String(body.customer_name || "").trim();
-const contactMethod = String(body.contact_method || "").trim();
-const deliveryMethod = String(body.delivery_method || "").trim();
-const contact = String(body.contact || "").trim();
+    const cleanUserText = (value, maxLength) => String(value ?? "")
+  .replace(/[\u0000-\u001F\u007F-\u009F]/g, " ")
+  .replace(/\s+/g, " ")
+  .trim()
+  .slice(0, maxLength);
+const customerName = cleanUserText(body.customer_name, 80);
+const contactMethod = cleanUserText(body.contact_method, 20);
+const deliveryMethod = cleanUserText(body.delivery_method, 30);
+const contact = cleanUserText(body.contact, 100);
 const phoneDigits = contact.replace(/\D/g, "");
-const telegramUsername = String(body.telegram_username || "").trim().replace(/^@/, "");
-const email = String(body.email || "").trim().toLowerCase();
-const city = String(body.city || "").trim();
-const deliveryAddress = String(body.delivery_address || "").trim();
-const customerComment = String(body.comment || "").trim();
+const telegramUsername = cleanUserText(body.telegram_username, 32).replace(/^@/, "");
+const email = cleanUserText(body.email, 254).toLowerCase();
+const city = cleanUserText(body.city, 100);
+const deliveryAddress = cleanUserText(body.delivery_address, 500);
+const customerComment = cleanUserText(body.comment, 400);
 const comment = [customerComment, "Telegram username: @" + telegramUsername].filter(Boolean).join("\n");
 const requestedItems = body.items;
 
