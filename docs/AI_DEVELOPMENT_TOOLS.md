@@ -1,77 +1,65 @@
 # AI development tools for GOLD SHOP
 
-The live storefront is served from `public/index.html` and uses plain HTML/CSS/JavaScript with a Node.js/Express backend. It is not a React application. Do not migrate frameworks just to add decorative effects. Preserve the existing storefront, Telegram Mini App, API, Supabase schema, order flow, responsive layout, and brand direction.
+The live storefront is `public/index.html` and uses plain HTML/CSS/JavaScript. The backend is Node.js/Express in `server.js`. This is not a React application.
 
-## Coding-agent skills
+## Important distinction
 
-These are tools for Claude Code or Codex, not dependencies loaded by customers' browsers. Install them in the local coding-agent environment from the GOLD SHOP repository root.
+The supplied repositories contain a mix of coding-agent skills and browser-side UI libraries. They are not all installable into ChatGPT. ChatGPT can use their documented methods during work and can make reviewed changes through the connected GitHub integration, but it cannot run third-party installers inside its own runtime or register Claude Code/Codex plugins as native ChatGPT skills.
 
-### Recommended first
+The project-specific rules for ChatGPT-assisted work are in [CHATGPT_WORKFLOW.md](./CHATGPT_WORKFLOW.md), and repository-wide engineering constraints are in [../AGENTS.md](../AGENTS.md).
 
-- **Impeccable** — design critique, refinement, accessibility, responsive behavior, and performance checks. Particularly suitable for an existing HTML interface. Source: https://github.com/pbakaus/impeccable
-- **Matt Pocock's skills** — engineering workflows for clarifying requirements, debugging, and testing. Use only workflows relevant to this JavaScript project; do not introduce TypeScript just to use the skills. Source: https://github.com/mattpocock/skills
-- **Cloudflare Security Audit** — defensive source-code security review. Source: https://github.com/cloudflare/security-audit-skill. Follow the skill's isolation requirements; a full audit may take significant time and model usage.
+## Reviewed tools
 
-### Optional / explicit use only
+| Repository | Type | GOLD SHOP decision |
+|---|---|---|
+| [Impeccable](https://github.com/pbakaus/impeccable) | Coding-agent design skill | Apply its design critique, polish, accessibility, responsive, and performance review methods. Its CLI/plugin and automatic design hook are not installed in ChatGPT. |
+| [Everything Claude Code (ECC)](https://github.com/affaan-m/ECC) | Broad agent harness/configuration bundle | Adopt selected research-first, verification, security, and workflow practices only. Do not copy the full hooks, MCP configuration, commands, or settings bundle into this repository. |
+| [Matt Pocock Skills](https://github.com/mattpocock/skills) | Engineering skills for coding agents | Apply relevant bug-diagnosis, TDD, architecture, and code-review workflows. Its plugin installation targets supported coding agents, not ChatGPT. Do not introduce TypeScript just to use a skill. |
+| [Cloudflare Security Audit](https://github.com/cloudflare/security-audit-skill) | Multi-stage source-code security audit skill | Adapt its evidence-based, defensive review method. A full audit requires a supported local harness, subagents, Node.js/git, and sandboxed execution; GitHub source inspection alone is not a full audit. |
+| [Liquid Glass JS](https://github.com/dashersw/liquid-glass-js) | Browser UI library | Do not install by default. It uses WebGL 2 and html2canvas page sampling. Consider only an isolated prototype with a fallback and mobile performance measurements. |
+| [ShaderGradient](https://github.com/ruucm/shadergradient) | React shader-gradient renderer | Not a drop-in for the current vanilla storefront; requires React and React Three Fiber dependencies. |
+| [React Three Fiber](https://github.com/pmndrs/react-three-fiber) | React renderer for Three.js | Not a drop-in for the current storefront. Do not migrate the shop to React for decorative effects alone. |
 
-- **Hallmark** — design skill for new pages and explicitly requested redesigns/audits. It is not a general-purpose automatic style layer; invoke it by name when intended. Source: https://github.com/Nutlope/hallmark
-- **Ponytail** — coding-agent skill/plugin with optional hooks. Review the hook behavior before enabling. Source: https://github.com/DietrichGebert/ponytail
-- **Anatomy** — specialized generator for detailed interactive isometric technical illustrations, not a general storefront-design skill. Use only if an explanatory illustration is needed. Source: https://github.com/wheresryan22/anatomy
-- **Everything Claude Code** — broad agent configuration bundle. Do not install wholesale until its hooks, commands, MCP integrations, and settings have been reviewed.
+## If a separate coding-agent environment is used later
 
-## Installation commands
+These commands are informational and must be run in the relevant local coding-agent environment, not in ChatGPT:
 
-Run these locally from the GOLD SHOP repository root. These commands install tools into the coding agent; they do not change the public website.
-
-### Impeccable (Claude Code or Codex)
+### Impeccable
 
 ```bash
 npx impeccable install
 ```
 
-Reload the coding agent, then initialize the project context once:
-- Claude Code: `/impeccable init`
-- Codex: `$impeccable init`
+Then reload the supported coding agent and run `/impeccable init` (Claude Code) or `$impeccable init` (Codex). See the [official README](https://github.com/pbakaus/impeccable).
 
-### Hallmark (optional)
+### Matt Pocock Skills
 
-```bash
-npx skills add nutlope/hallmark --agent claude-code
-```
-
-For Codex, use `--agent codex` instead. Do not run a Hallmark redesign unless explicitly requested.
-
-### Matt Pocock's skills
-
-For Claude Code:
+Claude Code:
 
 ```bash
 claude plugin install mattpocock-skills@claude-plugins-official
 ```
 
-For Codex:
+Codex:
 
 ```bash
 codex plugin marketplace add mattpocock/skills
 codex plugin add mattpocock-skills@mattpocock
 ```
 
-Choose the plugin route for the selected agent; do not install duplicate copies through both a plugin and skills CLI.
+Choose one supported installation route; do not install duplicate copies. See the [official README](https://github.com/mattpocock/skills).
 
 ### Cloudflare Security Audit
 
-Follow the current official installation instructions at https://github.com/cloudflare/security-audit-skill#install. The skill is copied from the repository's `skills/security-audit` directory into the selected agent's skills directory. Before a full audit, review the skill's sandbox rules and estimated model/time cost. Do not probe production endpoints or run target-controlled code against live services.
+Follow the current [official installation instructions](https://github.com/cloudflare/security-audit-skill#install). The skill must be copied into a supported agent's skills directory with links resolved. Review sandbox requirements and estimated cost before running a full audit. Do not probe production endpoints or execute untrusted target code against live services.
 
-## Frontend library compatibility
+### ECC
 
-- **React Three Fiber** is not a drop-in script. It requires React and `three`; this storefront is plain HTML/CSS/JS. Do not migrate the storefront to React just for a decorative 3D effect.
-- **ShaderGradient** and other React-first shader packages should be considered only if a real use case justifies their framework requirements and runtime cost.
-- **Liquid-glass effects** should first be prototyped with lightweight CSS `backdrop-filter` on one non-critical element, with a solid-background fallback.
-- Prefer native CSS transitions and small vanilla-JS effects. Avoid large animation bundles, autoplay-heavy 3D, and effects that reduce text contrast or mobile performance.
+Use the [official repository and Russian guide](https://github.com/affaan-m/ECC). Do not use a one-command wholesale install for this project: review individual components, hooks, plugins, permissions, and scripts first.
 
-## Safety and change rules
+## Frontend integration policy
 
-1. Do not add agent skills as production dependencies in `package.json`.
-2. Do not alter live API routes, Supabase tables/RLS, bot behavior, order handling, or production secrets as part of skill setup.
-3. Before visual changes, inspect the current design and test desktop/mobile, tabs, dialogs, forms, and text contrast.
-4. Keep each integration isolated and reversible; validate it before merging.
+- Prefer native CSS transitions and small vanilla-JS effects.
+- Do not add coding-agent skills as production dependencies in `package.json`.
+- Do not add WebGL, page-capture, React, Three.js, or shader packages without a concrete feature requirement, isolated prototype, license/source review, fallback, and measured mobile performance.
+- Preserve readability, contrast, responsive behavior, storefront flows, Telegram Mini App behavior, API contracts, Supabase schema/RLS, and production configuration.
